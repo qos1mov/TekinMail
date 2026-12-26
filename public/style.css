@@ -4058,3 +4058,152 @@ input, select, textarea {
   letter-spacing: 0.05em !important;
   color: #888888 !important;
 }
+
+/* ========================================================
+   TEKINMAIL 1:1 TERMINAL DARK OVERRIDE (FINAL FIX)
+   ======================================================== */
+#colEmails {
+  width: 264px !important;
+  min-width: 264px !important;
+  max-width: 264px !important;
+  background: #0e1112 !important;
+  border-right: 1px solid #1e2325 !important;
+  padding: 0 !important;
+}
+
+#colEmails .email-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(30, 35, 37, 0.55) !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+#colEmails .email-card:hover {
+  background: #171c1e !important;
+}
+
+#colEmails .email-card.selected {
+  background: #1e2527 !important;
+}
+
+#colEmails .email-avatar {
+  width: 6px !important;
+  height: 6px !important;
+  min-width: 6px !important;
+  border-radius: 50% !important;
+  font-size: 0 !important;
+  background: #2ecc71 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#colEmails .email-card.is-banned .email-avatar {
+  background: #e05a4d !important;
+}
+
+#colEmails .email-info {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+#colEmails .email-address-text {
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  font-family: var(--font-mono) !important;
+  color: #d8dee0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#colEmails .email-info > div:not(.email-address-text),
+#colEmails .email-meta,
+#colEmails .email-owner,
+#colEmails .email-sub {
+  display: none !important;
+}
+
+#colEmails .email-card button,
+#colEmails .btn-copy-email {
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+  height: 16px !important;
+  line-height: 14px !important;
+  border-radius: 2px !important;
+  background: #171c1e !important;
+  border: 1px solid #262c2e !important;
+  color: #8c969a !important;
+  flex-shrink: 0 !important;
+}
+
+#colEmails .email-card button:hover,
+#colEmails .btn-copy-email:hover {
+  color: #2ecc71 !important;
+  border-color: rgba(46, 204, 113, 0.35) !important;
+}
+
+/* Inbox dense single-line terminal rows */
+#colInbox {
+  background: #0a0c0d !important;
+  padding: 0 !important;
+}
+
+#colInbox .msg-row,
+#colInbox .message-item,
+#colInbox .inbox-row {
+  height: 23px !important;
+  min-height: 23px !important;
+  padding: 0 10px !important;
+  border-bottom: 1px solid rgba(30, 35, 37, 0.65) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  line-height: 23px !important;
+  align-items: center !important;
+  border-radius: 0 !important;
+}
+
+#colInbox .msg-row:hover,
+#colInbox .message-item:hover,
+#colInbox .inbox-row:hover {
+  background: #171c1e !important;
+}
+
+#colInbox .msg-time,
+#colInbox .message-time {
+  color: #8c969a !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding-right: 6px !important;
+}
+
+#colInbox .msg-sender,
+#colInbox .message-sender {
+  color: #d8dee0 !important;
+  font-weight: 600 !important;
+}
+
+#colInbox .msg-subject,
+#colInbox .message-subject {
+  color: #c5cdd0 !important;
+}
+
+#colInbox .msg-snippet,
+#colInbox .message-snippet {
+  color: #7d878b !important;
+}
