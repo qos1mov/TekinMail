@@ -3959,3 +3959,100 @@ input, select, textarea {
   display: none !important;
   animation: none !important;
 }
+
+/* ========================================================
+   TEKINMAIL // V5.1 PIXEL-DENSE TERMINAL OVERRIDES
+   ======================================================== */
+#mainWorkspace, .workspace-grid {
+  grid-template-columns: 260px 1fr !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hide bloated avatars & owner subtitles in left email list */
+#colEmails .email-avatar,
+#colEmails .email-card-avatar,
+#colEmails .email-owner,
+#colEmails .email-card-sub,
+#colEmails .email-card-meta,
+#colEmails .email-sub,
+#colEmails .copy-btn,
+#colEmails .btn-copy {
+  display: none !important;
+}
+
+#colEmails .email-card:hover .copy-btn,
+#colEmails .email-card:hover .btn-copy,
+#colEmails .email-item:hover .copy-btn {
+  display: inline-flex !important;
+  position: absolute !important;
+  right: 4px !important;
+  top: 2px !important;
+  padding: 0 4px !important;
+  font-size: 9px !important;
+  height: 16px !important;
+  line-height: 16px !important;
+}
+
+#colEmails .email-card,
+#colEmails .email-item {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #141414 !important;
+  background: #000000 !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+#colEmails .email-card.active,
+#colEmails .email-item.active {
+  background: #141414 !important;
+  border-left: 2px solid #22c55e !important;
+}
+
+#colEmails .email-address,
+#colEmails .email-card-address,
+#colEmails .email-info {
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  line-height: 22px !important;
+  color: #e5e5e5 !important;
+}
+
+/* Compact filter tabs so Barchasi / Banned never truncate */
+#colEmails .filter-btn,
+#colEmails .email-filter-btn,
+#colEmails .emails-tabs button {
+  padding: 2px 6px !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+/* Remove bloated section titles */
+#colEmails .panel-title,
+#colInbox .panel-title,
+#colEmails h2,
+#colInbox h2 {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #888888 !important;
+}
