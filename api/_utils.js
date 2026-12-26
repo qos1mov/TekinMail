@@ -43,7 +43,7 @@ export const MAX_PREFIX_LEN = 64;
 
 /** Default mail domains with Registon Tabaka as primary */
 const DEFAULT_DOMAINS = [
-  'registontabaka.uz',
+  'registon-tabaka.uz',
   'bombaclat.uz',
   'bor1.uz',
   'gmailmi.com',
@@ -51,7 +51,7 @@ const DEFAULT_DOMAINS = [
   'ukam.uk'
 ];
 
-/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, always including registontabaka.uz first */
+/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, always including registon-tabaka.uz first */
 export function getAllowedDomains() {
   const multi = (process.env.MAIL_DOMAINS || '').trim();
   let envDomains = [];
@@ -65,10 +65,10 @@ export function getAllowedDomains() {
   for (const d of DEFAULT_DOMAINS) {
     if (!merged.includes(d)) merged.push(d);
   }
-  const idx = merged.indexOf('registontabaka.uz');
+  const idx = merged.indexOf('registon-tabaka.uz');
   if (idx > 0) {
     merged.splice(idx, 1);
-    merged.unshift('registontabaka.uz');
+    merged.unshift('registon-tabaka.uz');
   }
   return merged;
 }
