@@ -41,14 +41,29 @@ export function jsonOk(res, data = {}) {
 /** Max prefix length for custom email */
 export const MAX_PREFIX_LEN = 64;
 
-/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN fallback */
+/** Default mail domains with Registon Tabaka as primary */
+const DEFAULT_DOMAINS = ['registontabaka.uz', 'bombaclat.uz'];
+
+/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, always including registontabaka.uz first */
 export function getAllowedDomains() {
   const multi = (process.env.MAIL_DOMAINS || '').trim();
+  let envDomains = [];
   if (multi) {
-    return multi.split(',').map(d => d.trim().toLowerCase()).filter(Boolean);
+    envDomains = multi.split(',').map(d => d.trim().toLowerCase()).filter(Boolean);
+  } else {
+    const single = (process.env.MAIL_DOMAIN || '').trim().toLowerCase();
+    if (single) envDomains = [single];
   }
-  const single = (process.env.MAIL_DOMAIN || '').trim().toLowerCase();
-  return single ? [single] : [];
+  const merged = envDomains.length ? [...envDomains] : [...DEFAULT_DOMAINS];
+  for (const d of DEFAULT_DOMAINS) {
+    if (!merged.includes(d)) merged.push(d);
+  }
+  const idx = merged.indexOf('registontabaka.uz');
+  if (idx > 0) {
+    merged.splice(idx, 1);
+    merged.unshift('registontabaka.uz');
+  }
+  return merged;
 }
 
 export function getPrimaryDomain() {

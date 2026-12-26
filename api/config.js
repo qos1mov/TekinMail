@@ -1,5 +1,5 @@
 import { setCors, handleOptions } from './_cors.js';
-import { setSecurityHeaders } from './_utils.js';
+import { setSecurityHeaders, getAllowedDomains, getPrimaryDomain } from './_utils.js';
 
 export default async function handler(req, res) {
   setSecurityHeaders(res);
