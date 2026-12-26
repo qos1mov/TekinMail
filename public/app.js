@@ -497,6 +497,7 @@ async function loadEmails(opts = {}) {
     }
     if (data.success) {
       currentEmails = data.emails || [];
+      try { localStorage.setItem('tekinmail_cache_emails_v1', JSON.stringify(currentEmails)); } catch (e) {}
       emailsHydrated = true;
       activeDomain = (data.domain || '').trim().toLowerCase();
       applyDomainToWorkspace();

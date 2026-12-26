@@ -3803,3 +3803,63 @@ html {
 .bulk-type-wrap .admin-input-label { display: block; margin-bottom: 6px; }
 
 .btn-modal-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ========================================================
+   TEKINMAIL // OLED #000000 SHARP TUI DEVELOPER THEME
+   ======================================================== */
+html.tm-has-session #authScreen { display: none !important; }
+html.tm-has-session #mainWorkspace { display: flex !important; flex-direction: column; }
+
+:root, html, body {
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+* {
+  border-radius: 0 !important;
+}
+
+.topbar, .workspace-grid, .sidebar, .inbox-panel, .panel, .modal-card,
+.email-item, .message-row, .msg-item, .inbox-tab, .btn, button, input, select, textarea,
+.badge, .chip, .toast, .auth-card, .filter-btn {
+  background-color: #000000 !important;
+  border-color: #262626 !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+.email-item.active, .inbox-tab.active, .filter-btn.active {
+  background: #0a0a0a !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.email-item:hover, .message-row:hover, .msg-item:hover, button:hover {
+  background: #0f0f0f !important;
+  border-color: #444444 !important;
+}
+
+.btn-primary, #btnAddOne, #btnAddEmailConfirm {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.muted, .email-meta, .msg-snippet, .msg-time, .domain-select-label {
+  color: #9a9a9a !important;
+}
+
+.workspace-grid, .main-workspace, #mainWorkspace {
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.splash-screen, .skeleton, .skeleton-line, .skeleton-card {
+  display: none !important;
+  animation: none !important;
+}
