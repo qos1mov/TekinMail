@@ -47,10 +47,21 @@ const DEFAULT_DOMAINS = [
   'gmailmi.com',
   'ukam.uk',
   'bor1.uz',
-  'loyaltee.uz'
+  'loyaltee.uz',
+  'oynaraqam.uz'
 ];
 
-/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, defaulting to active Cloudflare domains */
+/** Domains that automatically leave TekinMail after their expiration date (80 days from 2026-12-27) */
+const DOMAIN_EXPIRY = {
+  'oynaraqam.uz': Date.parse('2027-03-17T00:00:00Z')
+};
+
+function isDomainExpired(domain) {
+  const exp = DOMAIN_EXPIRY[domain];
+  return typeof exp === 'number' && Date.now() >= exp;
+}
+
+/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, filtering out expired domains */
 export function getAllowedDomains() {
   const multi = (process.env.MAIL_DOMAINS || '').trim();
   let envDomains = [];
@@ -64,7 +75,7 @@ export function getAllowedDomains() {
   for (const d of DEFAULT_DOMAINS) {
     if (!merged.includes(d)) merged.push(d);
   }
-  return merged;
+  return merged.filter(d => !isDomainExpired(d));
 }
 
 export function getPrimaryDomain() {
