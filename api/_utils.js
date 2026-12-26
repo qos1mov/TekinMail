@@ -41,17 +41,16 @@ export function jsonOk(res, data = {}) {
 /** Max prefix length for custom email */
 export const MAX_PREFIX_LEN = 64;
 
-/** Default mail domains with Registon Tabaka as primary */
+/** Default mail domains (all active on Cloudflare Email Routing) */
 const DEFAULT_DOMAINS = [
-  'registon-tabaka.uz',
   'bombaclat.uz',
-  'bor1.uz',
   'gmailmi.com',
-  'loyaltee.uz',
-  'ukam.uk'
+  'ukam.uk',
+  'bor1.uz',
+  'loyaltee.uz'
 ];
 
-/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, always including registon-tabaka.uz first */
+/** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, defaulting to active Cloudflare domains */
 export function getAllowedDomains() {
   const multi = (process.env.MAIL_DOMAINS || '').trim();
   let envDomains = [];
@@ -64,11 +63,6 @@ export function getAllowedDomains() {
   const merged = envDomains.length ? [...envDomains] : [...DEFAULT_DOMAINS];
   for (const d of DEFAULT_DOMAINS) {
     if (!merged.includes(d)) merged.push(d);
-  }
-  const idx = merged.indexOf('registon-tabaka.uz');
-  if (idx > 0) {
-    merged.splice(idx, 1);
-    merged.unshift('registon-tabaka.uz');
   }
   return merged;
 }

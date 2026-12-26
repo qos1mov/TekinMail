@@ -162,7 +162,7 @@ function getSelectedDomain() {
   if (sel && !document.getElementById('domainSelectWrap')?.classList.contains('hidden') && sel.value) {
     return sel.value.trim().toLowerCase();
   }
-  return (activeDomain || availableDomains[0] || 'registon-tabaka.uz').trim().toLowerCase();
+  return (activeDomain || availableDomains[0] || 'bombaclat.uz').trim().toLowerCase();
 }
 
 function applyDomainToWorkspace() {
