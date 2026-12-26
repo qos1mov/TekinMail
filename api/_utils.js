@@ -42,7 +42,14 @@ export function jsonOk(res, data = {}) {
 export const MAX_PREFIX_LEN = 64;
 
 /** Default mail domains with Registon Tabaka as primary */
-const DEFAULT_DOMAINS = ['registontabaka.uz', 'bombaclat.uz'];
+const DEFAULT_DOMAINS = [
+  'registontabaka.uz',
+  'bombaclat.uz',
+  'bor1.uz',
+  'gmailmi.com',
+  'loyaltee.uz',
+  'ukam.uk'
+];
 
 /** Allowed mail domains: MAIL_DOMAINS (comma-separated) or MAIL_DOMAIN, always including registontabaka.uz first */
 export function getAllowedDomains() {
