@@ -3805,16 +3805,20 @@ html {
 .btn-modal-danger:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* ========================================================
-   TEKINMAIL // OLED #000000 SHARP 2-COL TUI (DENSE SPLIT)
+   TEKINMAIL // FULLSCREEN ULTRA-DENSE TUI + AUTO-HIDE HEADER
    ======================================================== */
 html.tm-has-session #authScreen { display: none !important; }
 html.tm-has-session #mainWorkspace { display: grid !important; }
 
 :root, html, body {
   background: #000000 !important;
-  color: #ffffff !important;
+  color: #d4d4d4 !important;
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-  overflow: hidden;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 * {
@@ -3822,30 +3826,52 @@ html.tm-has-session #mainWorkspace { display: grid !important; }
   box-shadow: none !important;
 }
 
+/* Invisible hover zone at top edge to reveal floating header */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 10px;
+  z-index: 9998;
+}
+
 .topbar, header {
-  height: 40px !important;
-  min-height: 40px !important;
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: 36px !important;
+  min-height: 36px !important;
   padding: 0 10px !important;
-  background: #000000 !important;
-  border-bottom: 1px solid #222222 !important;
+  background: rgba(0, 0, 0, 0.96) !important;
+  border-bottom: 1px solid #262626 !important;
+  z-index: 9999 !important;
+  transform: translateY(-100%) !important;
+  transition: transform 0.14s ease !important;
+}
+
+body:hover .topbar:hover,
+body:hover header:hover,
+body::before:hover ~ .topbar,
+.topbar:focus-within,
+header:focus-within {
+  transform: translateY(0) !important;
 }
 
 #mainWorkspace, .workspace-grid {
   display: grid !important;
-  grid-template-columns: 320px 1fr !important;
+  grid-template-columns: 240px 1fr !important;
   gap: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
   width: 100vw !important;
   max-width: 100vw !important;
-  height: calc(100vh - 40px) !important;
+  height: 100vh !important;
   background: #000000 !important;
 }
 
 #colEmails, #colInbox, .panel-column {
   display: flex !important;
   flex-direction: column !important;
-  height: 100% !important;
+  height: 100vh !important;
   min-height: 0 !important;
   overflow: hidden !important;
   padding: 0 !important;
@@ -3855,7 +3881,15 @@ html.tm-has-session #mainWorkspace { display: grid !important; }
 }
 
 #colEmails {
-  border-right: 1px solid #262626 !important;
+  border-right: 1px solid #1f1f1f !important;
+}
+
+.panel-header, .emails-header, .inbox-header {
+  padding: 4px 8px !important;
+  min-height: 0 !important;
+  border-bottom: 1px solid #1f1f1f !important;
+  background: #050505 !important;
+  margin: 0 !important;
 }
 
 .emails-list, .inbox-messages-scroll, #messagesListContainer {
@@ -3868,56 +3902,56 @@ html.tm-has-session #mainWorkspace { display: grid !important; }
 
 .email-item, .message-row, .msg-item {
   border: 0 !important;
-  border-bottom: 1px solid #1a1a1a !important;
-  padding: 5px 10px !important;
+  border-bottom: 1px solid #141414 !important;
+  padding: 2px 8px !important;
   margin: 0 !important;
+  min-height: 22px !important;
   background: #000000 !important;
-  min-height: 0 !important;
+  font-size: 11px !important;
+  align-items: center !important;
 }
 
 .email-item.active, .inbox-tab.active, .filter-btn.active {
-  background: #111111 !important;
-  border-left: 2px solid #ffffff !important;
+  background: #141414 !important;
+  border-left: 2px solid #22c55e !important;
   color: #ffffff !important;
 }
 
 .email-item:hover, .message-row:hover, .msg-item:hover {
-  background: #0d0d0d !important;
+  background: #0f0f0f !important;
 }
 
 .inbox-filter-tabs {
-  border-bottom: 1px solid #222222 !important;
+  display: flex !important;
+  border-bottom: 1px solid #1f1f1f !important;
+  background: #050505 !important;
   padding: 0 !important;
   gap: 0 !important;
+  overflow-x: auto !important;
 }
 
 .inbox-tab {
   border: 0 !important;
   border-right: 1px solid #1a1a1a !important;
-  padding: 4px 10px !important;
-  font-size: 12px !important;
-}
-
-.panel-header, .emails-header, .inbox-header {
-  padding: 6px 10px !important;
-  border-bottom: 1px solid #222222 !important;
-  margin: 0 !important;
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
 }
 
 .btn-primary, #btnAddOne, #btnAddEmailConfirm {
-  background: #ffffff !important;
-  color: #000000 !important;
-  border: 1px solid #ffffff !important;
-  padding: 3px 8px !important;
-  font-size: 12px !important;
+  background: #0a2e1a !important;
+  color: #4ade80 !important;
+  border: 1px solid #166534 !important;
+  padding: 2px 7px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
 }
 
-.copy-btn, button.copy, .btn-copy {
-  padding: 2px 6px !important;
+input, select, textarea {
+  padding: 3px 6px !important;
   font-size: 11px !important;
-  border: 1px solid #333333 !important;
-  background: #000000 !important;
+  background: #050505 !important;
+  border: 1px solid #262626 !important;
   color: #ffffff !important;
 }
 
