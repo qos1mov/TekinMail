@@ -4,20 +4,14 @@
 
 const STORAGE_KEY_AUTH = 'tekinmail_user_session';
 const STORAGE_KEY_HIDDEN = 'tekinmail_hidden_emails_';
-const SPLASH_MIN_DURATION = 2000;
+const SPLASH_MIN_DURATION = 0;
 const splashStartTime = Date.now();
 
 function dismissSplashScreen() {
   const splash = document.getElementById('splashScreen');
   if (!splash) return;
-  const elapsed = Date.now() - splashStartTime;
-  const remaining = Math.max(0, SPLASH_MIN_DURATION - elapsed);
-  setTimeout(() => {
-    splash.classList.add('splash-fade-out');
-    setTimeout(() => {
-      splash.style.display = 'none';
-    }, 550);
-  }, remaining);
+  splash.style.display = 'none';
+  splash.remove();
 }
 
 // DOM AUTH
@@ -498,8 +492,7 @@ async function loadEmails(opts = {}) {
     const data = await res.json();
 
     if (res.status === 401) {
-      logout();
-      showToast('Sessiya muddati tugadi. Qayta kiring.');
+      showToast('Sessiya tekshiruvida xatolik (401).');
       return;
     }
     if (data.success) {
@@ -1014,20 +1007,16 @@ window.selectEmailTab = async function(address) {
   isTabSwitching = true;
 
   try {
-    // 3. Orqa fonda yuklash va 2 soniya davomida silliq skeleton saqlash
-    const minDelayPromise = new Promise(resolve => setTimeout(resolve, 2000));
+    // 3. Darhol yuklash (sun'iy kutishsiz)
     const url = `/api/get-messages?email=${encodeURIComponent(address)}&offset=0&limit=${INBOX_PAGE_SIZE}`;
-    const fetchPromise = fetch(url, {
+    const data = await fetch(url, {
       headers: { 'Authorization': `Bearer ${currentUser.token}` }
     }).then(async r => {
       if (r.status === 401) {
-        logout();
         return { success: false, unauth: true };
       }
       return r.json();
     }).catch(err => ({ success: false, error: err.message }));
-
-    const [_, data] = await Promise.all([minDelayPromise, fetchPromise]);
 
     // Agar foydalanuvchi shu 2 soniya ichida boshqa tabga o'tib ketgan bo'lsa — eskisi bekor qilinadi
     if (reqId !== activeTabRequestId) {
@@ -1086,8 +1075,7 @@ async function loadMessages(opts = {}) {
     const data = await res.json();
 
     if (res.status === 401) {
-      logout();
-      showToast('Sessiya muddati tugadi. Qayta kiring.');
+      showToast('Sessiya tekshiruvida xatolik (401).');
       return;
     }
     if (data.success) {
