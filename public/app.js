@@ -492,7 +492,9 @@ async function loadEmails(opts = {}) {
     const data = await res.json();
 
     if (res.status === 401) {
-      showToast('Sessiya tekshiruvida xatolik (401).');
+      document.documentElement.classList.remove('tm-has-session');
+      logout();
+      showToast('Sessiya muddati tugagan — qayta kiring.');
       return;
     }
     if (data.success) {
@@ -1076,7 +1078,9 @@ async function loadMessages(opts = {}) {
     const data = await res.json();
 
     if (res.status === 401) {
-      showToast('Sessiya tekshiruvida xatolik (401).');
+      document.documentElement.classList.remove('tm-has-session');
+      logout();
+      showToast('Sessiya muddati tugagan — qayta kiring.');
       return;
     }
     if (data.success) {
