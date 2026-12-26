@@ -4207,3 +4207,22 @@ input, select, textarea {
 #colInbox .message-snippet {
   color: #7d878b !important;
 }
+
+/* HIDE HEADER / FILTER / SEARCH / TAB BARS PER SCREENSHOTS */
+#colEmails > .panel-header,
+#colEmails > .col-header,
+#colEmails .emails-header,
+#colEmails .emails-filter-bar,
+#colEmails .emails-tabs,
+#colEmails .email-filter-tabs,
+#colEmails .search-box,
+#colEmails .search-wrap,
+#colEmails .email-search,
+#colInbox > .panel-header,
+#colInbox > .col-header,
+#colInbox .inbox-header,
+#colInbox .inbox-tabs,
+#colInbox .email-tabs-bar,
+#colInbox .tabs-bar {
+  display: none !important;
+}
