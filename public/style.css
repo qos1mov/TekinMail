@@ -4060,8 +4060,39 @@ input, select, textarea {
 }
 
 /* ========================================================
-   TEKINMAIL 1:1 TERMINAL DARK OVERRIDE (FINAL FIX)
+   TEKINMAIL // FINAL CLEAN TUI POLISH (CONFLICT-FREE)
    ======================================================== */
+
+/* 1. Thin, sleek dark scrollbars */
+#colEmails *::-webkit-scrollbar,
+#colInbox *::-webkit-scrollbar,
+.account-list::-webkit-scrollbar,
+.messages-list::-webkit-scrollbar {
+  width: 5px !important;
+  height: 5px !important;
+}
+#colEmails *::-webkit-scrollbar-track,
+#colInbox *::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+#colEmails *::-webkit-scrollbar-thumb,
+#colInbox *::-webkit-scrollbar-thumb {
+  background: #23292b !important;
+  border-radius: 3px !important;
+}
+#colEmails *::-webkit-scrollbar-thumb:hover,
+#colInbox *::-webkit-scrollbar-thumb:hover {
+  background: #333c40 !important;
+}
+
+/* 2. Remove header logout button & clutter */
+#btnLogout,
+.badge-logout-btn,
+#colEmails .scope-more {
+  display: none !important;
+}
+
+/* 3. Sidebar (#colEmails) — crisp, un-crushed 24px rows */
 #colEmails {
   width: 264px !important;
   min-width: 264px !important;
@@ -4074,25 +4105,25 @@ input, select, textarea {
 #colEmails .email-card {
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 7px !important;
   height: 24px !important;
   min-height: 24px !important;
   max-height: 24px !important;
   padding: 0 8px !important;
   margin: 0 !important;
-  border-radius: 0 !important;
   border: none !important;
   border-bottom: 1px solid rgba(30, 35, 37, 0.55) !important;
+  border-radius: 0 !important;
   background: transparent !important;
   overflow: hidden !important;
+  transition: background 0.1s ease !important;
 }
-
 #colEmails .email-card:hover {
   background: #171c1e !important;
 }
-
 #colEmails .email-card.selected {
-  background: #1e2527 !important;
+  background: #1b2422 !important;
+  box-shadow: inset 2px 0 0 #2ecc71 !important;
 }
 
 #colEmails .email-avatar {
@@ -4104,10 +4135,11 @@ input, select, textarea {
   background: #2ecc71 !important;
   padding: 0 !important;
   border: none !important;
+  box-shadow: 0 0 4px rgba(46, 204, 113, 0.45) !important;
 }
-
 #colEmails .email-card.is-banned .email-avatar {
   background: #e05a4d !important;
+  box-shadow: 0 0 4px rgba(224, 90, 77, 0.45) !important;
 }
 
 #colEmails .email-info {
@@ -4118,7 +4150,6 @@ input, select, textarea {
   align-items: center !important;
   overflow: hidden !important;
 }
-
 #colEmails .email-address-text {
   font-size: 10.5px !important;
   line-height: 1 !important;
@@ -4130,7 +4161,6 @@ input, select, textarea {
   margin: 0 !important;
   padding: 0 !important;
 }
-
 #colEmails .email-info > div:not(.email-address-text),
 #colEmails .email-meta,
 #colEmails .email-owner,
@@ -4145,95 +4175,19 @@ input, select, textarea {
   height: 16px !important;
   line-height: 14px !important;
   border-radius: 2px !important;
-  background: #171c1e !important;
+  background: #14181a !important;
   border: 1px solid #262c2e !important;
-  color: #8c969a !important;
+  color: #7d878b !important;
   flex-shrink: 0 !important;
+  transition: color 0.1s ease, border-color 0.1s ease !important;
 }
-
 #colEmails .email-card button:hover,
 #colEmails .btn-copy-email:hover {
   color: #2ecc71 !important;
-  border-color: rgba(46, 204, 113, 0.35) !important;
+  border-color: rgba(46, 204, 113, 0.4) !important;
 }
 
-/* Inbox dense single-line terminal rows */
-#colInbox {
-  background: #0a0c0d !important;
-  padding: 0 !important;
-}
-
-#colInbox .msg-row,
-#colInbox .message-item,
-#colInbox .inbox-row {
-  height: 23px !important;
-  min-height: 23px !important;
-  padding: 0 10px !important;
-  border-bottom: 1px solid rgba(30, 35, 37, 0.65) !important;
-  font-family: var(--font-mono) !important;
-  font-size: 10.5px !important;
-  line-height: 23px !important;
-  align-items: center !important;
-  border-radius: 0 !important;
-}
-
-#colInbox .msg-row:hover,
-#colInbox .message-item:hover,
-#colInbox .inbox-row:hover {
-  background: #171c1e !important;
-}
-
-#colInbox .msg-time,
-#colInbox .message-time {
-  color: #8c969a !important;
-  font-size: 10px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  padding-right: 6px !important;
-}
-
-#colInbox .msg-sender,
-#colInbox .message-sender {
-  color: #d8dee0 !important;
-  font-weight: 600 !important;
-}
-
-#colInbox .msg-subject,
-#colInbox .message-subject {
-  color: #c5cdd0 !important;
-}
-
-#colInbox .msg-snippet,
-#colInbox .message-snippet {
-  color: #7d878b !important;
-}
-
-/* HIDE HEADER / FILTER / SEARCH / TAB BARS PER SCREENSHOTS */
-#colEmails > .panel-header,
-#colEmails > .col-header,
-#colEmails .emails-header,
-#colEmails .emails-filter-bar,
-#colEmails .emails-tabs,
-#colEmails .email-filter-tabs,
-#colEmails .search-box,
-#colEmails .search-wrap,
-#colEmails .email-search,
-#colInbox > .panel-header,
-#colInbox > .col-header,
-#colInbox .inbox-header,
-#colInbox .inbox-tabs,
-#colInbox .email-tabs-bar,
-#colInbox .tabs-bar {
-  display: none !important;
-}
-
-/* HIDE LOGOUT BUTTON IN HEADER */
-#btnLogout,
-.badge-logout-btn {
-  display: none !important;
-}
-
-/* UNIFIED FULL-WIDTH CONNECTED TABS (BARCHASI / BANNED + INBOX TABS) */
+/* 4. Unified full-width connected tabs (Barchasi / Banned + Inbox tabs) */
 #colEmails .scope-tabs,
 #colEmails .emails-scope-bar {
   display: flex !important;
@@ -4246,7 +4200,6 @@ input, select, textarea {
   border-bottom: 1px solid #1e2325 !important;
   border-radius: 0 !important;
 }
-
 #colEmails .scope-item,
 #colEmails .scope-tab-wrap {
   flex: 1 1 50% !important;
@@ -4258,7 +4211,6 @@ input, select, textarea {
   border-right: 1px solid #1e2325 !important;
   border-radius: 0 !important;
 }
-
 #colEmails .scope-item:last-child,
 #colEmails .scope-tab-wrap:last-child {
   border-right: none !important;
@@ -4283,14 +4235,13 @@ input, select, textarea {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   cursor: pointer !important;
+  transition: background 0.1s ease, color 0.1s ease !important;
 }
-
 #colEmails .scope-tab:hover,
 #colInbox .filter-tab:hover {
   background: #14181a !important;
   color: #d8dee0 !important;
 }
-
 #colEmails .scope-tab.active,
 #colInbox .filter-tab.active {
   background: #111618 !important;
@@ -4298,6 +4249,58 @@ input, select, textarea {
   border-bottom: 2px solid #2ecc71 !important;
 }
 
-#colEmails .scope-more {
-  display: none !important;
+/* 5. Inbox (#colInbox) — dense single-line terminal rows */
+#colInbox {
+  background: #0a0c0d !important;
+  padding: 0 !important;
+}
+#colInbox .msg-row,
+#colInbox .message-item,
+#colInbox .inbox-row {
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 0 10px !important;
+  border-bottom: 1px solid rgba(30, 35, 37, 0.65) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  line-height: 24px !important;
+  align-items: center !important;
+  border-radius: 0 !important;
+  transition: background 0.08s ease !important;
+}
+#colInbox .msg-row:hover,
+#colInbox .message-item:hover,
+#colInbox .inbox-row:hover {
+  background: #151a1c !important;
+}
+#colInbox .msg-sender,
+#colInbox .message-sender {
+  color: #e2e8ea !important;
+  font-weight: 600 !important;
+}
+#colInbox .msg-subject,
+#colInbox .message-subject {
+  color: #c5cdd0 !important;
+}
+#colInbox .msg-snippet,
+#colInbox .message-snippet {
+  color: #7d878b !important;
+}
+#colInbox .msg-time,
+#colInbox .message-time {
+  color: #8c969a !important;
+  font-size: 10px !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding-right: 4px !important;
+}
+
+/* 6. Subtle focus accessibility */
+#colEmails input:focus,
+#colInbox input:focus,
+#colEmails button:focus-visible,
+#colInbox button:focus-visible {
+  outline: none !important;
+  border-color: rgba(46, 204, 113, 0.45) !important;
 }
