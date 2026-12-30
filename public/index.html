@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#050505">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="TekinMail — tashkilot ichidagi elektron pochta tizimi. Hisob orqali email manzillar yarating va kiruvchi xatlarni bitta inboxda boshqaring.">
+  <meta name="description" content="TekinMail — disposable email infrastructure for developers. Edge MX delivery, serverless API, real-time inbox.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="MR">
   <meta name="application-name" content="TekinMail">
@@ -14,779 +14,494 @@
   <meta name="apple-mobile-web-app-title" content="TekinMail">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
-  <title>TekinMail — Email</title>
+  <title>TekinMail — disposable mail infra for developers</title>
   <link rel="canonical" href="/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TekinMail">
-  <meta property="og:title" content="TekinMail">
-  <meta property="og:description" content="Tashkilot ichidagi elektron pochta tizimi. Email manzillar va inbox bitta hisobda.">
-  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="TekinMail — disposable mail infra for developers">
+  <meta property="og:description" content="Edge MX delivery + serverless API + real-time inbox. Spin up addresses, catch mail, extract OTPs.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="TekinMail">
-  <meta name="twitter:description" content="Tashkilot ichidagi elektron pochta tizimi.">
+  <meta name="twitter:description" content="Disposable mail infra for developers.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=5.1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css?v=6.0">
   <script>try{if(localStorage.getItem('tekinmail_user_session'))document.documentElement.classList.add('tm-has-session');}catch(e){}</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "TekinMail",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "description": "Tashkilot ichidagi elektron pochta tizimi. Email manzillar yaratish va kiruvchi xatlarni boshqarish.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
 </head>
 <body>
-  <a class="skip-link" href="#authCardBox">Asosiy kontentga oʻtish</a>
-  <!-- Splash removed for instant developer experience -->
-  <div id="splashScreen" class="splash-screen" style="display:none !important" aria-hidden="true" role="presentation">
-    <div class="splash-content">
-      <div class="splash-logo-wrap">
-        <div class="splash-pulse-ring"></div>
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-          <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                stroke="#FFFFFF" 
-                stroke-width="1.8" 
-                stroke-linecap="round" 
-                stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="splash-brand-title">TekinMail</div>
-      <div class="splash-brand-subtitle">made by MR</div>
-      <div class="splash-progress-track">
-        <div class="splash-progress-bar"></div>
-      </div>
-    </div>
-  </div>
+  <a class="skip-link" href="#authCardBox">Skip to sign in</a>
+  <div id="splashScreen" class="splash-screen" style="display:none !important" aria-hidden="true" role="presentation"></div>
 
   <div class="app-root">
-    <!-- TOP HEADER -->
+
+    <!-- ============ TOP BAR (WORKSPACE MODE) ============ -->
     <header class="top-nav hidden" id="topNav">
       <div class="nav-brand">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-          <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                stroke="#FFFFFF" 
-                stroke-width="1.8" 
-                stroke-linecap="round" 
-                stroke-linejoin="round"/>
+        <svg class="brand-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
         </svg>
-        <span class="nav-brand-title">TekinMail</span>
+        <span class="nav-brand-title">tekinmail</span>
+        <span class="nav-brand-tag">v2.0</span>
       </div>
 
-      <!-- Admin Navigation Switcher (Only visible to Admin) -->
       <div id="adminNavSwitcher" class="admin-nav-switcher hidden">
         <button id="btnTabWorkspace" class="admin-tab-btn active" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
-            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-          </svg>
-          <span>Pochta</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span>./mailbox</span>
         </button>
         <button id="btnTabAdminUsers" class="admin-tab-btn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <span>Foydalanuvchilar</span>
-          <span class="admin-tab-pill">Admin</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>./users</span>
+          <span class="admin-tab-pill">sudo</span>
         </button>
       </div>
 
-      <!-- Right Actions: Docs Link & User Profile Badge -->
-      <div style="display:flex; align-items:center; gap:12px;">
-        <a href="/docs" target="_blank" style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#38bdf8; text-decoration:none; padding:5px 10px; background:rgba(2,132,199,0.15); border:1px solid rgba(2,132,199,0.3); border-radius:6px; transition:0.2s;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          Docs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <div class="nav-right">
+        <a href="/docs" target="_blank" class="nav-docs-link">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          docs
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
         <div id="userProfileBadge" class="user-profile-badge hidden">
           <div class="profile-text">
-            <span id="badgeFullName" class="profile-name">Muhammadrasul Qosimov</span>
-            <span id="badgeUsername" class="profile-handle">@bymrdev</span>
+            <span id="badgeFullName" class="profile-name">user</span>
+            <span id="badgeUsername" class="profile-handle">@user</span>
           </div>
-          <button id="btnLogout" class="badge-logout-btn" title="Chiqish">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" x2="9" y1="12" y2="12"/>
+          <button id="btnLogout" class="badge-logout-btn" title="exit session">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
             </svg>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- 1. AUTH & LANDING SCREEN (CLAUDE-STYLE FULL LANDING + 50/50 AUTH) -->
+    <!-- ============ LANDING + AUTH ============ -->
     <main id="authScreen" class="landing-screen">
-      <!-- LANDING TOP NAVIGATION BAR -->
+
       <header class="landing-nav">
         <div class="landing-nav-brand">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-            <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                  stroke="#FFFFFF" 
-                  stroke-width="1.8" 
-                  stroke-linecap="round" 
-                  stroke-linejoin="round"/>
+          <svg class="brand-glyph" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
           </svg>
-          <span class="landing-brand-name">TekinMail</span>
-          <span class="landing-domain-badge">Email</span>
+          <span class="landing-brand-name">tekinmail</span>
+          <span class="landing-domain-badge">mx</span>
         </div>
         <nav class="landing-nav-menu">
-          <a href="#howItWorks" class="landing-nav-link">Qoʻllanma</a>
-          <a href="#features" class="landing-nav-link">Imkoniyatlar</a>
-          <a href="#faq" class="landing-nav-link">Savollar</a>
-          <a href="/docs" target="_blank" class="landing-nav-link" style="color:#38bdf8; font-weight:600;">Docs <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-          <button type="button" class="landing-nav-cta" onclick="scrollToAuthBox()">Tizimga kirish</button>
+          <a href="#quickstart" class="landing-nav-link">quickstart</a>
+          <a href="#features" class="landing-nav-link">features</a>
+          <a href="#arch" class="landing-nav-link">arch</a>
+          <a href="/docs" target="_blank" class="landing-nav-link nav-link-accent">docs
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button type="button" class="landing-nav-cta" onclick="scrollToAuthBox()">Sign in</button>
         </nav>
       </header>
 
-      <!-- HERO / AUTH SECTION -->
+      <!-- HERO -->
       <section class="landing-hero" id="heroAuth">
-        <!-- LEFT: HEADLINE & AUTH CARD -->
         <div class="hero-left-pane">
           <div class="hero-intro">
             <div class="hero-badge">
               <span class="hero-badge-dot"></span>
-              <span>Elektron pochta</span>
+              <span>// disposable mail infrastructure</span>
             </div>
             <h1 class="hero-headline">
-              Email manzillaringiz.<br>
-              <span class="hero-headline-accent">Bitta hisobda.</span>
+              Disposable email<br>
+              infrastructure,<br>
+              <span class="hero-headline-accent">minus the mail server.</span>
             </h1>
             <p class="hero-description">
-              TekinMail — tashkilot ichida ishlatiladigan elektron pochta tizimi. Hisobingiz orqali email manzillar yaratasiz va kiruvchi xatlarni bitta inboxda koʻrasiz.
+              Cloudflare Email Routing catches mail at the edge, a worker ships it
+              to serverless functions, and your inbox syncs live. Create aliases,
+              grab OTP codes, kill tracking pixels.
             </p>
           </div>
 
-          <!-- AUTH CARD -->
+          <!-- AUTH CARD — terminal window -->
           <div class="auth-box" id="authCardBox">
-            <div class="auth-card-head">
-              <div class="auth-badge-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-                  <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                        stroke="#FFFFFF" 
-                        stroke-width="1.8" 
-                        stroke-linecap="round" 
-                        stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h2 class="auth-card-title">TekinMail</h2>
-              <p class="auth-card-desc">Hisobingizga kiring</p>
+            <div class="term-chrome">
+              <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+              <span class="term-title">tekinmail — auth</span>
             </div>
-
-            <!-- LOGIN FORMA -->
-            <form id="formLogin" class="auth-form-body" aria-label="Tizimga kirish">
+            <div class="auth-term-line"><span class="t-prompt">$</span> tekinmail login --interactive</div>
+            <form id="formLogin" class="auth-form-body" aria-label="Sign in">
               <div class="form-group">
-                <label for="loginUsername">Foydalanuvchi nomi</label>
-                <input type="text" id="loginUsername" placeholder="username..." autocomplete="username" required autofocus>
+                <label for="loginUsername"><span class="t-flag">--user</span> username</label>
+                <input type="text" id="loginUsername" placeholder="username..." autocomplete="username" required autofocus spellcheck="false">
               </div>
               <div class="form-group">
-                <label for="loginPassword">Parol</label>
+                <label for="loginPassword"><span class="t-flag">--pass</span> password</label>
                 <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
               </div>
-              <button type="submit" id="btnLoginSubmit" class="btn-primary-auth">Tizimga kirish</button>
+              <button type="submit" id="btnLoginSubmit" class="btn-primary-auth">Sign in</button>
             </form>
-
             <div class="auth-footer-note">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-              <span>Yangi akkaunt faqat admin tomonidan yaratiladi</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>accounts are provisioned by an admin — no self-signup</span>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT (DESKTOP) / DIRECTLY BELOW ON MOBILE & TABLET: 1:1 LIVE DEMO APP PREVIEW -->
+        <!-- HERO TERMINAL DEMO -->
         <div class="hero-right-pane">
           <div class="auth-showcase-box">
-            <!-- MINI TOP NAV BAR (1:1 REAL APP) -->
-            <div class="mini-top-nav">
-              <div class="mini-window-dots">
-                <span class="mini-dot"></span>
-                <span class="mini-dot"></span>
-                <span class="mini-dot"></span>
-              </div>
-              <div class="mini-nav-brand">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-                  <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                        stroke="#FFFFFF" 
-                        stroke-width="1.8" 
-                        stroke-linecap="round" 
-                        stroke-linejoin="round"/>
-                </svg>
-                <span class="mini-brand-title">TekinMail</span>
-              </div>
-              <div class="mini-profile-badge">
-                <span class="mini-profile-name">Muhammadrasul</span>
-                <span class="mini-profile-handle">@bymrdev</span>
-                <span class="mini-live-dot" title="Jonli ko'rsatuv"></span>
-              </div>
+            <div class="term-chrome">
+              <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+              <span class="term-title">demo — zsh</span>
+              <span class="term-live">LIVE</span>
             </div>
-
-            <!-- MINI 2-COLUMN WORKSPACE (1:1 REAL APP WORKSPACE) -->
-            <div class="mini-workspace">
-              <!-- MINI CHAP USTUN: EMAILS -->
-              <div class="mini-col mini-emails-col">
-                <div class="mini-col-header">
-                  <span class="mini-heading">Emails</span>
-                  <span class="mini-add-btn">ADD +1</span>
-                </div>
-                <div class="mini-search-bar">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                  </svg>
-                  <span>search emails...</span>
-                </div>
-                <div class="mini-cards-list">
-                  <!-- CARD 1 -->
-                  <div class="mini-card">
-                    <div class="mini-avatar">M</div>
-                    <div class="mini-card-info">
-                      <div class="mini-email-addr">bymrdev@mail</div>
-                      <div class="mini-email-owner">Muhammadrasul Qosimov</div>
-                    </div>
-                    <div class="mini-card-copy">copy</div>
-                  </div>
-
-                  <!-- CARD 2 (ACTIVE & COPY ANIMATED) -->
-                  <div class="mini-card loop-card-active">
-                    <div class="mini-avatar">C</div>
-                    <div class="mini-card-info">
-                      <div class="mini-email-addr">claude.ai@mail</div>
-                      <div class="mini-email-owner">Muhammadrasul Qosimov</div>
-                    </div>
-                    <div class="mini-card-copy loop-copied-pill">
-                      <span class="copy-lbl-copy">copy</span>
-                      <span class="copy-lbl-done">copied</span>
-                    </div>
-                  </div>
-
-                  <!-- CARD 3 -->
-                  <div class="mini-card">
-                    <div class="mini-avatar">G</div>
-                    <div class="mini-card-info">
-                      <div class="mini-email-addr">github.dev@mail</div>
-                      <div class="mini-email-owner">Muhammadrasul Qosimov</div>
-                    </div>
-                    <div class="mini-card-copy">copy</div>
-                  </div>
-
-                  <!-- CARD 4 -->
-                  <div class="mini-card">
-                    <div class="mini-avatar">O</div>
-                    <div class="mini-card-info">
-                      <div class="mini-email-addr">openai.api@mail</div>
-                      <div class="mini-email-owner">Muhammadrasul Qosimov</div>
-                    </div>
-                    <div class="mini-card-copy">copy</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- MINI O'NG USTUN: INBOX -->
-              <div class="mini-col mini-inbox-col">
-                <div class="mini-col-header">
-                  <span class="mini-heading">Inbox</span>
-                  <svg class="mini-sync-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/>
-                  </svg>
-                </div>
-
-                <!-- MINI TABS -->
-                <div class="mini-tabs-bar">
-                  <span class="mini-tab">Barchasi</span>
-                  <span class="mini-tab active">claude.ai@...</span>
-                  <span class="mini-tab">github.dev@...</span>
-                </div>
-
-                <!-- MINI MESSAGES LIST -->
-                <div class="mini-messages-list">
-                  <!-- MSG 1 (CLAUDE OTP - ARRIVES LIVE) -->
-                  <div class="mini-msg-row loop-msg-incoming">
-                    <span class="mini-check"></span>
-                    <span class="mini-sender">Anthropic / Claude</span>
-                    <span class="mini-snippet"><strong>Tasdiqlash kodi: 849201</strong> — Hisobingizni tasdiqlang...</span>
-                    <span class="mini-time">hozirgina</span>
-                    <span class="mini-star loop-star-active"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                  </div>
-
-                  <!-- MSG 2 (OPENAI) -->
-                  <div class="mini-msg-row">
-                    <span class="mini-check"></span>
-                    <span class="mini-sender">OpenAI Auth</span>
-                    <span class="mini-snippet"><strong>Your verification code: 294012</strong> — Welcome to ChatGPT...</span>
-                    <span class="mini-time">2d oldin</span>
-                    <span class="mini-star"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                  </div>
-
-                  <!-- MSG 3 (GITHUB) -->
-                  <div class="mini-msg-row">
-                    <span class="mini-check"></span>
-                    <span class="mini-sender">GitHub Security</span>
-                    <span class="mini-snippet"><strong>[GitHub] Verification code: 618930</strong> — Device login...</span>
-                    <span class="mini-time">5d oldin</span>
-                    <span class="mini-star"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                  </div>
-
-                  <!-- MSG 4 (SUPABASE) -->
-                  <div class="mini-msg-row">
-                    <span class="mini-check"></span>
-                    <span class="mini-sender">Supabase</span>
-                    <span class="mini-snippet"><strong>Welcome to Supabase</strong> — Confirm your email...</span>
-                    <span class="mini-time">12d oldin</span>
-                    <span class="mini-star"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                  </div>
-                </div>
-
-                <!-- FLOATING LIVE TOAST SIMULATION -->
-                <div class="mini-floating-toast">
-                  <span class="mini-toast-badge">LIVE</span>
-                  <span>Yangi xat keldi: <strong>Claude (OTP: 849201)</strong></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- VIRTUAL OS CURSOR (SIMULATES REAL HUMAN USING THE APP) -->
-            <div class="virtual-cursor" id="virtualCursor">
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 1L8 22L11.5 14L19 11L1 1Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" stroke-linejoin="round"/>
-              </svg>
-              <span class="cursor-ripple"></span>
+            <div class="term-body">
+              <div class="term-line tl-1"><span class="t-prompt">$</span> tekinmail new --alias github</div>
+              <div class="term-line tl-2 t-out"><span class="t-ok">✓</span> created <span class="t-accent">github@mx.dev</span></div>
+              <div class="term-line tl-3"><span class="t-prompt">$</span> tekinmail inbox --tail</div>
+              <div class="term-line tl-4 t-out"><span class="t-dim">12:44:01</span> [github] verification code: <span class="t-code">618930</span></div>
+              <div class="term-line tl-5 t-out"><span class="t-dim">12:44:03</span> [claude] OTP extracted → <span class="t-code">849201</span> <span class="t-dim">(copied)</span></div>
+              <div class="term-line tl-6 t-out"><span class="t-dim">12:44:09</span> [stripe] magic link detected → link ready</div>
+              <div class="term-line tl-7"><span class="t-prompt">$</span> <span class="term-caret">▋</span></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. QANDAY ISHLAYDI? (HOW IT WORKS - 3 STEP VISUAL GUIDE) -->
-      <section class="landing-section" id="howItWorks">
-        <div class="section-badge">QADAMMA-QADAM</div>
-        <h2 class="section-title">TekinMail qanday ishlaydi?</h2>
-        <p class="section-desc">Hisob ochilgandan keyin oddiy ish tartibi</p>
+      <!-- QUICKSTART -->
+      <section class="landing-section" id="quickstart">
+        <div class="section-badge">// quickstart</div>
+        <h2 class="section-title">From zero to inbox in three calls</h2>
+        <p class="section-desc">Everything the UI does is a plain HTTPS call — same API, same token.</p>
 
-        <div class="steps-grid">
-          <!-- STEP 1 -->
-          <div class="step-card">
-            <div class="step-num-badge">01</div>
-            <div class="step-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-            </div>
-            <h3 class="step-card-title">Email manzil yarating</h3>
-            <p class="step-card-text">
-              <strong>ADD +1</strong> orqali yangi manzil yaratiladi. Prefiksni oʻzingiz belgilashingiz yoki tizim taklif qilishi mumkin.
-            </p>
-            <div class="step-pill-tag">Yangi manzil</div>
+        <div class="quick-grid">
+          <div class="code-card">
+            <div class="code-card-head"><span>1 · auth</span></div>
+            <pre><code><span class="c-p">$</span> curl -X POST /api/login \
+  -d '{"username":"dev","password":"···"}'
+<span class="c-k">{</span> <span class="c-s">"token"</span>: <span class="c-s">"eyJ…"</span> <span class="c-k">}</span></code></pre>
           </div>
-
-          <!-- STEP 2 -->
-          <div class="step-card">
-            <div class="step-num-badge">02</div>
-            <div class="step-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-              </svg>
-            </div>
-            <h3 class="step-card-title">Manzildan foydalaning</h3>
-            <p class="step-card-text">
-              Manzilni nusxalang va kerakli xizmatlarda (roʻyxatdan oʻtish, tasdiqlash, bildirishnomalar) ishlating.
-            </p>
-            <div class="step-pill-tag">Nusxalash</div>
+          <div class="code-card">
+            <div class="code-card-head"><span>2 · create alias</span></div>
+            <pre><code><span class="c-p">$</span> curl -X POST /api/add-emails \
+  -H <span class="c-s">"Authorization: Bearer $TOKEN"</span> \
+  -d '{"prefix":"ci-bot"}'
+<span class="c-k">{</span> <span class="c-s">"address"</span>: <span class="c-s">"ci-bot@mx.dev"</span> <span class="c-k">}</span></code></pre>
           </div>
-
-          <!-- STEP 3 -->
-          <div class="step-card">
-            <div class="step-num-badge">03</div>
-            <div class="step-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
-                <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-              </svg>
-            </div>
-            <h3 class="step-card-title">Xatlarni qabul qiling</h3>
-            <p class="step-card-text">
-              Kiruvchi xatlar inboxga yoziladi. Sahifa avtomatik yangilanadi; kerak boʻlsa qoʻlda yangilashingiz mumkin.
-            </p>
-            <div class="step-pill-tag">Inbox</div>
+          <div class="code-card">
+            <div class="code-card-head"><span>3 · read inbox</span></div>
+            <pre><code><span class="c-p">$</span> curl /api/get-messages?email=all \
+  -H <span class="c-s">"Authorization: Bearer $TOKEN"</span>
+<span class="c-k">{</span> <span class="c-s">"messages"</span>: […], <span class="c-s">"hasMore"</span>: <span class="c-n">false</span> <span class="c-k">}</span></code></pre>
           </div>
         </div>
       </section>
 
-      <!-- 3. IMKONIYATLAR (KEY ADVANTAGES) -->
+      <!-- FEATURES -->
       <section class="landing-section" id="features">
-        <div class="section-badge">IMKONIYATLAR</div>
-        <h2 class="section-title">Imkoniyatlar</h2>
-        <p class="section-desc">Asosiy funksiyalar</p>
+        <div class="section-badge">// features</div>
+        <h2 class="section-title">Shipped, not promised</h2>
+        <p class="section-desc">The boring parts are already solved — you just read mail.</p>
 
         <div class="features-grid">
           <div class="feature-card">
-            <div class="feature-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <h3 class="feature-card-title">Kirish himoyasi</h3>
-            <p class="feature-card-text">Hisoblar faqat admin tomonidan yaratiladi. Sessiya token orqali himoyalanadi.</p>
+            <div class="feature-cmd"><span class="t-prompt">$</span> mail.recv --edge</div>
+            <h3 class="feature-card-title">Edge MX delivery</h3>
+            <p class="feature-card-text">Cloudflare Email Routing terminates SMTP at the edge. No Postfix, no open ports, no servers to babysit.</p>
           </div>
-
           <div class="feature-card">
-            <div class="feature-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
-            </div>
-            <h3 class="feature-card-title">Kiruvchi xatlar</h3>
-            <p class="feature-card-text">Yangi xatlar qisqa vaqt ichida inboxda paydo boʻladi. Avtomatik sinxronlash ishlaydi.</p>
+            <div class="feature-cmd"><span class="t-prompt">$</span> otp extract</div>
+            <h3 class="feature-card-title">Auto OTP &amp; magic links</h3>
+            <p class="feature-card-text">Verification codes and confirm URLs are parsed out of every message and surfaced as one-click copy actions.</p>
           </div>
-
           <div class="feature-card">
-            <div class="feature-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
-            </div>
-            <h3 class="feature-card-title">Standart email manzillar</h3>
-            <p class="feature-card-text">MX orqali qabul qilinadigan oddiy email manzillar. Tashqi xizmatlarga yuborish va qabul qilish uchun moʻljallangan.</p>
+            <div class="feature-cmd"><span class="t-prompt">$</span> bans --scan</div>
+            <h3 class="feature-card-title">Ban detection</h3>
+            <p class="feature-card-text">Bounce patterns per service (Anthropic, Instagram, …) are detected and flagged on each address automatically.</p>
           </div>
-
           <div class="feature-card">
-            <div class="feature-icon-circle">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-              </svg>
-            </div>
-            <h3 class="feature-card-title">Bir nechta manzil</h3>
-            <p class="feature-card-text">Bir hisob ostida bir nechta manzil. Filtr orqali alohida yoki barcha xatlarni koʻrish mumkin.</p>
+            <div class="feature-cmd"><span class="t-prompt">$</span> px --strip</div>
+            <h3 class="feature-card-title">Tracking-pixel firewall</h3>
+            <p class="feature-card-text">Remote images are proxied, beacons neutralized, CSP sandboxed. Senders see nothing when you read.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-cmd"><span class="t-prompt">$</span> alias add +1</div>
+            <h3 class="feature-card-title">Unlimited aliases</h3>
+            <p class="feature-card-text">Multi-domain prefix validation with sub-50ms taken-checks. One account, as many addresses as you need.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-cmd"><span class="t-prompt">$</span> sync -d 15s</div>
+            <h3 class="feature-card-title">Live sync</h3>
+            <p class="feature-card-text">The inbox polls quietly in the background — new mail lands on top, diff-only re-renders, toast on arrival.</p>
           </div>
         </div>
       </section>
 
-      <!-- 4. FAQ (SAVOL-JAVOBLAR - ACCORDION LIST) -->
+      <!-- ARCHITECTURE -->
+      <section class="landing-section" id="arch">
+        <div class="section-badge">// architecture</div>
+        <h2 class="section-title">No mail server. Still mail.</h2>
+        <p class="section-desc">SMTP ends at the edge — everything after that is HTTPS.</p>
+
+        <div class="arch-box">
+          <pre class="arch-diagram"><code>┌──────────────┐   smtp:25   ┌──────────────────┐  webhook   ┌─────────────────┐
+│  any sender  │────────────▶│ cloudflare email │──────────▶│  email worker   │
+└──────────────┘             │     routing      │            │  (mime parse)   │
+                             └──────────────────┘            └────────┬────────┘
+                                                                     │ POST
+                              ┌──────────────────┐  realtime  ┌──────▼────────┐
+                              │     supabase     │◀───────────│  vercel /api  │
+                              │   (postgres)     │            └──────┬────────┘
+                              └──────────────────┘                   │
+                                              ▲          Bearer token │ poll 15s
+                                              └───────────────────────┘</code></pre>
+          <div class="arch-notes">
+            <div class="arch-note"><span class="arch-k">storage</span> postgres + RLS, cascade deletes</div>
+            <div class="arch-note"><span class="arch-k">delivery</span> edge worker → webhook → insert</div>
+            <div class="arch-note"><span class="arch-k">auth</span> admin-issued accounts, bearer sessions</div>
+            <div class="arch-note"><span class="arch-k">cost</span> ~$0/mo on free tiers</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
       <section class="landing-section" id="faq">
-        <div class="section-badge">SAVOL-JAVOBLAR</div>
-        <h2 class="section-title">Koʻp beriladigan savollar</h2>
-        <p class="section-desc">Qisqa javoblar</p>
+        <div class="section-badge">// faq</div>
+        <h2 class="section-title">Questions</h2>
+        <p class="section-desc">Short answers.</p>
 
         <div class="faq-accordion-list">
           <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-question">
-              <span>TekinMail nima?</span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-question"><span class="faq-q-mark">&gt;</span><span>Can I sign up myself?</span>
+              <svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="faq-answer">
-              <p>TekinMail — tashkilot ichidagi foydalanuvchilar uchun elektron pochta tizimi. Admin hisob ochadi; foydalanuvchi email manzillar yaratadi va kiruvchi xatlarni oʻqiydi.</p>
-            </div>
+            <div class="faq-answer"><p>No. Accounts are issued by an admin — this keeps the namespace clean and the system internal.</p></div>
           </div>
-
           <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-question">
-              <span>Qayerda ishlatiladi?</span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-question"><span class="faq-q-mark">&gt;</span><span>How fast does mail arrive?</span>
+              <svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="faq-answer">
-              <p>Oddiy email manzil kerak boʻlgan joylarda: roʻyxatdan oʻtish, tasdiqlash xatlari, bildirishnomalar va boshqa xizmatlar.</p>
-            </div>
+            <div class="faq-answer"><p>Edge-to-inbox is usually a few seconds. The UI syncs every 15s and a refresh key is always there (<kbd>r</kbd>).</p></div>
           </div>
-
           <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-question">
-              <span>Xatlar qachon koʻrinadi?</span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-question"><span class="faq-q-mark">&gt;</span><span>Does it block tracking?</span>
+              <svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="faq-answer">
-              <p>Xat serverga yetganidan keyin inboxda paydo boʻladi. Interfeys vaqti-vaqti bilan avtomatik yangilanadi; "Yangilash" tugmasi ham bor.</p>
-            </div>
+            <div class="faq-answer"><p>Yes — remote images route through a proxy, 1×1 beacons are neutralized and the mail iframe runs under a strict CSP.</p></div>
           </div>
-
           <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-question">
-              <span>Hisobni kim ochadi?</span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-question"><span class="faq-q-mark">&gt;</span><span>What does a ban badge mean?</span>
+              <svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="faq-answer">
-              <p>Yangi hisob faqat admin tomonidan yaratiladi. Oddiy foydalanuvchi oʻzi roʻyxatdan oʻtmaydi.</p>
-            </div>
+            <div class="faq-answer"><p>The ban detector recognizes service bounce signatures — if e.g. Anthropic rejected the address, it gets flagged so you don't wait for mail that never comes.</p></div>
           </div>
-
           <div class="faq-item" onclick="toggleFaq(this)">
-            <div class="faq-question">
-              <span>Toʻlov bormi?</span>
-              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-question"><span class="faq-q-mark">&gt;</span><span>Keyboard shortcuts?</span>
+              <svg class="faq-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
-            <div class="faq-answer">
-              <p>Ichki foydalanish uchun. Tashqi toʻlov yoki tarif sahifasi yoʻq.</p>
-            </div>
+            <div class="faq-answer"><p><kbd>/</kbd> search · <kbd>n</kbd> new address · <kbd>r</kbd> refresh inbox · <kbd>Esc</kbd> close dialogs. Shown in the status bar.</p></div>
           </div>
         </div>
       </section>
 
-      <!-- 5. CLEAN ENTERPRISE FOOTER -->
+      <!-- FOOTER -->
       <footer class="landing-footer">
         <div class="footer-inner">
           <div class="footer-col-brand">
             <div class="footer-brand">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="12" fill="#0284C7"/>
-                <path d="M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM16 12V13.5C16 14.8807 17.1193 16 18.5 16V16C19.8807 16 21 14.8807 21 13.5V12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21H16" 
-                      stroke="#FFFFFF" 
-                      stroke-width="1.8" 
-                      stroke-linecap="round" 
-                      stroke-linejoin="round"/>
+              <svg class="brand-glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
               </svg>
-              <span class="footer-brand-title">TekinMail</span>
+              <span class="footer-brand-title">tekinmail</span>
             </div>
-            <p class="footer-slogan">Elektron pochta tizimi.</p>
+            <p class="footer-slogan">disposable mail infra.</p>
             <span class="footer-domain-badge">made by MR</span>
           </div>
-
           <div class="footer-links-group">
             <div class="footer-col">
-              <span class="footer-col-heading">Tizim</span>
-              <a href="#howItWorks" class="footer-link">Qanday ishlaydi?</a>
-              <a href="#features" class="footer-link">Imkoniyatlar</a>
-              <a href="#faq" class="footer-link">Savol-javoblar</a>
+              <span class="footer-col-heading">sys</span>
+              <a href="#quickstart" class="footer-link">quickstart</a>
+              <a href="#features" class="footer-link">features</a>
+              <a href="#arch" class="footer-link">architecture</a>
             </div>
             <div class="footer-col">
-              <span class="footer-col-heading">Xavfsizlik</span>
-              <span class="footer-static-text">Admin kirishi</span>
-              <span class="footer-static-text">Telefon raqamsiz</span>
-              <span class="footer-static-text">Spamdan himoya</span>
+              <span class="footer-col-heading">stack</span>
+              <span class="footer-static-text">cloudflare workers</span>
+              <span class="footer-static-text">vercel functions</span>
+              <span class="footer-static-text">supabase pg</span>
             </div>
           </div>
         </div>
-
         <div class="footer-bottom">
-          <span>© 2026 TekinMail. Barcha huquqlar himoyalangan.</span>
-          <span class="footer-creator">Yaratuvchi: Muhammadrasul Qosimov (@bymrdev)</span>
+          <span>© 2026 TekinMail</span>
+          <span class="footer-creator">built by @bymrdev</span>
         </div>
       </footer>
     </main>
 
-    <!-- 2. MAIN WORKSPACE (ESKIZDAGI 2 USTUNLI PANEL) -->
+    <!-- ============ MAIN WORKSPACE ============ -->
     <main id="mainWorkspace" class="workspace-grid hidden">
-      <!-- MOBILE SEGMENTED VIEW SWITCHER -->
       <div class="mobile-view-switcher" id="mobileViewSwitcher">
         <button id="btnMobileShowInbox" class="mobile-switch-btn active" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
-            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-          </svg>
-          <span>Inbox (<span id="mobileInboxCount">0</span>)</span>
+          <span>./inbox (<span id="mobileInboxCount">0</span>)</span>
         </button>
         <button id="btnMobileShowEmails" class="mobile-switch-btn" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2"/>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-          </svg>
-          <span>Emails (<span id="mobileEmailsCount">0</span>)</span>
+          <span>./addresses (<span id="mobileEmailsCount">0</span>)</span>
         </button>
       </div>
 
-      <!-- CHAP USTUN: EMAILS -->
+      <!-- LEFT: ADDRESSES -->
       <section class="panel-column emails-col mobile-hidden" id="colEmails">
         <div class="column-title-bar">
-          <h1 class="col-heading">Emails</h1>
-          <button id="btnAddOne" class="btn-add-pill" title="Yangi email qo'shish">
-            <span>ADD +1</span>
+          <h1 class="col-heading"><span class="col-path">~/</span>addresses</h1>
+          <button id="btnAddOne" class="btn-add-pill" title="new address  [n]">
+            <span>+ new</span>
           </button>
         </div>
 
-        <!-- Emails: Barchasi / Banned tablar -->
         <div class="email-scope-tabs" id="emailScopeTabs">
           <div class="scope-tab-wrap">
-            <button type="button" class="scope-tab active" data-scope="all">Barchasi <span class="scope-count" id="scopeCountAll">0</span></button>
-            <button type="button" class="scope-more" data-menu="scopeMenuAll" title="Amallar" aria-label="Barchasi amallari">&#8943;</button>
+            <button type="button" class="scope-tab active" data-scope="all">all <span class="scope-count" id="scopeCountAll">0</span></button>
+            <button type="button" class="scope-more" data-menu="scopeMenuAll" title="actions" aria-label="all actions">&#8943;</button>
             <div class="scope-menu hidden" id="scopeMenuAll">
-              <button type="button" class="scope-menu-item danger" data-purge="all">Barcha emaillarni oʻchirish</button>
+              <button type="button" class="scope-menu-item danger" data-purge="all">delete all addresses</button>
             </div>
           </div>
           <div class="scope-tab-wrap">
-            <button type="button" class="scope-tab" data-scope="banned">Banned emaillar <span class="scope-count scope-count-ban" id="scopeCountBanned">0</span></button>
-            <button type="button" class="scope-more" data-menu="scopeMenuBanned" title="Amallar" aria-label="Banned amallari">&#8943;</button>
+            <button type="button" class="scope-tab" data-scope="banned">banned <span class="scope-count scope-count-ban" id="scopeCountBanned">0</span></button>
+            <button type="button" class="scope-more" data-menu="scopeMenuBanned" title="actions" aria-label="banned actions">&#8943;</button>
             <div class="scope-menu hidden" id="scopeMenuBanned">
-              <button type="button" class="scope-menu-item danger" data-purge="banned">Barcha banned akkauntlarni oʻchirish</button>
+              <button type="button" class="scope-menu-item danger" data-purge="banned">delete all banned</button>
             </div>
           </div>
         </div>
 
-        <!-- Search Bar -->
         <div class="search-wrap">
           <div class="search-input-box">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="text" id="emailSearchInput" placeholder="search emails..." autocomplete="off" spellcheck="false">
+            <span class="search-prompt">&gt;</span>
+            <input type="text" id="emailSearchInput" placeholder="filter addresses…  [/]" autocomplete="off" spellcheck="false">
           </div>
         </div>
 
-        <!-- Emails Cards List -->
-        <div class="email-cards-scroll" id="emailsListContainer">
-          <!-- Dynamic cards injected by JS -->
-        </div>
+        <div class="email-cards-scroll" id="emailsListContainer"></div>
       </section>
 
-      <!-- O'NG USTUN: INBOX -->
+      <!-- RIGHT: INBOX -->
       <section class="panel-column inbox-col" id="colInbox">
         <div class="column-title-bar">
-          <h1 class="col-heading">Inbox</h1>
-          <button id="btnRefreshInbox" class="btn-sync-icon" title="Yangilash">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
-              <path d="M3 21v-5h5"/>
+          <h1 class="col-heading"><span class="col-path">~/</span>inbox</h1>
+          <button id="btnRefreshInbox" class="btn-sync-icon" title="refresh  [r]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/>
             </svg>
           </button>
         </div>
 
-        <!-- Filter Tabs (Eskizdagi qizil filtr tablar) -->
         <div class="inbox-filter-tabs" id="inboxFilterTabs">
-          <button class="filter-tab active" data-filter="all">Barchasi</button>
-          <!-- Dynamic email tabs injected by JS -->
+          <button class="filter-tab active" data-filter="all">all</button>
         </div>
 
-        <!-- Messages List (Gmail / Supabase Style) -->
-        <div class="inbox-messages-scroll" id="messagesListContainer">
-          <!-- Dynamic messages rows injected by JS -->
-        </div>
+        <div class="inbox-messages-scroll" id="messagesListContainer"></div>
       </section>
     </main>
 
-    <!-- 3. ADMIN WORKSPACE (FOYDALANUVCHILAR BOSHQARUVI) -->
+    <!-- ============ ADMIN WORKSPACE ============ -->
     <main id="adminWorkspace" class="admin-workspace hidden">
       <div class="admin-container">
-        <!-- Admin Top Bar -->
         <div class="admin-top-bar">
           <div class="admin-header-titles">
-            <div class="admin-pretitle">
-              <span class="admin-status-indicator"></span>
-              Admin Boshqaruv Paneli
-            </div>
-            <h1 class="admin-title">Foydalanuvchilar Boshqaruvi</h1>
-            <p class="admin-subtitle">Barcha foydalanuvchilar, ochilgan pochtalar va kelgan xatlarni toʻliq nazorat qilish, yangi user qoʻshish va oʻchirish.</p>
+            <div class="admin-pretitle"><span class="admin-status-indicator"></span>admin — user management</div>
+            <h1 class="admin-title">User management</h1>
+            <p class="admin-subtitle">Provision accounts, inspect mailboxes, purge users — full cascade.</p>
           </div>
-
           <div class="admin-top-actions">
             <button id="btnAdminAddUser" class="btn-primary-admin" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-              <span>+ Yangi User Qoʻshish</span>
+              <span>+ add user</span>
             </button>
           </div>
         </div>
 
-        <!-- Admin Stats Row -->
         <div class="admin-stats-row">
           <div class="admin-stat-card">
-            <div class="stat-icon-wrap" style="background: rgba(2, 132, 199, 0.15); color: #38bdf8;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
             <div class="stat-details">
-              <div class="stat-label">Jami Foydalanuvchilar</div>
+              <div class="stat-label">users</div>
               <div class="stat-value" id="adminStatTotalUsers">0</div>
             </div>
           </div>
-
           <div class="admin-stat-card">
-            <div class="stat-icon-wrap" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
             <div class="stat-details">
-              <div class="stat-label">Ochilgan Emaillar</div>
+              <div class="stat-label">addresses</div>
               <div class="stat-value" id="adminStatTotalEmails">0</div>
             </div>
           </div>
-
           <div class="admin-stat-card">
-            <div class="stat-icon-wrap" style="background: rgba(139, 92, 246, 0.15); color: #a78bfa;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-            </div>
             <div class="stat-details">
-              <div class="stat-label">Qabul Qilingan Xatlar</div>
+              <div class="stat-label">messages</div>
               <div class="stat-value" id="adminStatTotalMessages">0</div>
             </div>
           </div>
         </div>
 
-        <!-- Filter & Search Bar -->
         <div class="admin-filter-bar">
           <div class="admin-search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="text" id="adminSearchInput" placeholder="Ism yoki username bo'yicha qidirish..." autocomplete="off">
+            <span class="search-prompt">&gt;</span>
+            <input type="text" id="adminSearchInput" placeholder="filter users…" autocomplete="off" spellcheck="false">
           </div>
-          <button id="btnAdminRefresh" class="admin-btn-secondary" type="button" title="Yangilash">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-            <span>Yangilash</span>
+          <button id="btnAdminRefresh" class="admin-btn-secondary" type="button" title="reload">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            <span>reload</span>
           </button>
         </div>
 
-        <!-- Users Grid / List -->
-        <div id="adminUsersList" class="admin-users-grid">
-          <!-- Dynamically populated by JS -->
-        </div>
+        <div id="adminUsersList" class="admin-users-grid"></div>
       </div>
     </main>
 
-    <!-- ADD EMAIL CUSTOM MODAL / PROMPT -->
+    <!-- ============ STATUS BAR (workspace only) ============ -->
+    <footer id="statusBar" class="status-bar hidden" aria-hidden="true">
+      <span class="sb-item sb-ok">● online</span>
+      <span class="sb-item" id="sbDomain">mx</span>
+      <span class="sb-item" id="sbCounts">0 addr · 0 msgs</span>
+      <span class="sb-spacer"></span>
+      <span class="sb-item sb-keys"><kbd>/</kbd> search <kbd>n</kbd> new <kbd>r</kbd> sync <kbd>esc</kbd> close</span>
+    </footer>
+
+    <!-- ============ MODALS ============ -->
     <div id="addEmailModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="addEmailBackdrop"></div>
       <div class="modal-card">
-        <h3>Yangi Email Qo'shish</h3>
-        <p class="modal-sub">Yangi email manzili uchun nom kiriting:</p>
+        <div class="term-chrome"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">tekinmail new</span></div>
+        <p class="modal-sub">allocate a new address — pick a local part:</p>
         <form id="formAddCustomEmail">
           <div class="prefix-input-wrap" id="prefixInputWrap">
-            <input type="text" id="customEmailPrefix" placeholder="masalan: otheracc, test, mrdev" autocomplete="off" autofocus>
+            <input type="text" id="customEmailPrefix" placeholder="ci-bot, qa, throwaway…" autocomplete="off" autofocus spellcheck="false">
             <span id="domainSuffixLabel" data-mail-domain data-mail-format="at">@…</span>
           </div>
           <div id="domainSelectWrap" class="domain-select-wrap hidden">
-            <label for="domainSelect" class="domain-select-label">Domen</label>
+            <label for="domainSelect" class="domain-select-label">domain</label>
             <select id="domainSelect" class="domain-select"></select>
           </div>
           <div id="emailPrefixStatus" class="email-prefix-status hidden">
             <span id="emailPrefixStatusText"></span>
           </div>
           <div class="modal-btns">
-            <button type="button" id="btnAddEmailCancel" class="btn-modal-cancel">Bekor qilish</button>
-            <button type="submit" id="btnAddEmailConfirm" class="btn-modal-submit" disabled>Yaratish</button>
+            <button type="button" id="btnAddEmailCancel" class="btn-modal-cancel">cancel</button>
+            <button type="submit" id="btnAddEmailConfirm" class="btn-modal-submit" disabled>Create</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- MESSAGE DETAIL MODAL -->
     <div id="msgDetailModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="msgDetailBackdrop"></div>
       <div class="modal-card modal-large">
         <div class="msg-detail-head">
           <div class="msg-detail-meta">
-            <h2 id="msgDetailSubject">Subject</h2>
+            <h2 id="msgDetailSubject">subject</h2>
             <div class="msg-detail-from">
-              <span id="msgDetailFrom">From: ...</span>
-              <span id="msgDetailTo">To: ...</span>
-              <span id="msgDetailDate">Date: ...</span>
+              <span id="msgDetailFrom">from: …</span>
+              <span id="msgDetailTo">to: …</span>
+              <span id="msgDetailDate">date: …</span>
             </div>
           </div>
           <button id="btnCloseMsgDetail" class="btn-modal-close">&times;</button>
@@ -796,90 +511,74 @@
       </div>
     </div>
 
-    <!-- DELETE EMAIL CONFIRMATION MODAL -->
     <div id="deleteConfirmModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="deleteConfirmBackdrop"></div>
       <div class="modal-card">
         <div class="modal-alert-header">
-          <div class="modal-alert-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-              <line x1="10" y1="11" x2="10" y2="17"/>
-              <line x1="14" y1="11" x2="14" y2="17"/>
-            </svg>
-          </div>
+          <div class="modal-alert-icon">!</div>
           <div>
-            <h3>Emailni oʻchirib tashlash</h3>
-            <p class="modal-sub">Ushbu emailni bazadan butunlay oʻchirishni xohlaysizmi?</p>
+            <h3>Delete address</h3>
+            <p class="modal-sub">Permanently delete this address and its mail?</p>
           </div>
         </div>
         <div class="delete-target-preview" id="deleteTargetAddress" data-mail-domain data-mail-prefix="user" data-mail-format="email">user@…</div>
-        <p class="delete-warning-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ushbu manzilga kelgan barcha xabarlar va tasdiqlash kodlari ham bazadan butunlay oʻchib ketadi.</p>
+        <p class="delete-warning-text">Every message received at this address is deleted too. Irreversible.</p>
         <div class="modal-btns">
-          <button type="button" id="btnCancelDelete" class="btn-modal-cancel">Bekor qilish</button>
-          <button type="button" id="btnConfirmDelete" class="btn-modal-danger">Ha, butunlay oʻchirilsin</button>
+          <button type="button" id="btnCancelDelete" class="btn-modal-cancel">cancel</button>
+          <button type="button" id="btnConfirmDelete" class="btn-modal-danger">Delete permanently</button>
         </div>
       </div>
     </div>
 
-    <!-- OMMAVIY O'CHIRISH TASDIQLASH OYNASI (banned / barchasi) -->
     <div id="bulkDeleteModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="bulkDeleteBackdrop"></div>
       <div class="modal-card">
         <div class="modal-alert-header">
-          <div class="modal-alert-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-              <line x1="10" y1="11" x2="10" y2="17"/>
-              <line x1="14" y1="11" x2="14" y2="17"/>
-            </svg>
-          </div>
+          <div class="modal-alert-icon">!</div>
           <div>
-            <h3 id="bulkDeleteTitle">Emaillarni oʻchirish</h3>
+            <h3 id="bulkDeleteTitle">delete addresses</h3>
             <p class="modal-sub" id="bulkDeleteSub"></p>
           </div>
         </div>
         <div class="delete-target-preview bulk-preview" id="bulkDeleteList"></div>
-        <p class="delete-warning-text" id="bulkDeleteWarn">Bu emaillarga kelgan barcha xabarlar ham bazadan butunlay oʻchib ketadi. Buni qaytarib boʻlmaydi.</p>
+        <p class="delete-warning-text" id="bulkDeleteWarn">All messages for these addresses go with them. No undo.</p>
         <div id="bulkTypeWrap" class="bulk-type-wrap hidden">
-          <label class="admin-input-label" for="bulkTypeInput">Tasdiqlash uchun <strong>hammasi</strong> deb yozing:</label>
-          <input type="text" id="bulkTypeInput" class="admin-text-input" placeholder="hammasi" autocomplete="off" spellcheck="false">
+          <label class="admin-input-label" for="bulkTypeInput">type <strong>delete</strong> to confirm:</label>
+          <input type="text" id="bulkTypeInput" class="admin-text-input" placeholder="delete" autocomplete="off" spellcheck="false">
         </div>
         <div class="modal-btns">
-          <button type="button" id="btnBulkCancel" class="btn-modal-cancel">Bekor qilish</button>
-          <button type="button" id="btnBulkConfirm" class="btn-modal-danger">Ha, oʻchirilsin</button>
+          <button type="button" id="btnBulkCancel" class="btn-modal-cancel">cancel</button>
+          <button type="button" id="btnBulkConfirm" class="btn-modal-danger">Delete permanently</button>
         </div>
       </div>
     </div>
 
-    <!-- ADMIN: ADD USER MODAL -->
     <div id="adminAddUserModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="adminAddUserBackdrop"></div>
       <div class="modal-card">
-        <h3>Yangi Foydalanuvchi Qoʻshish</h3>
-        <p class="modal-sub">Yangi user yaratilganda unga avtomatik birinchi email ochiladi:</p>
+        <div class="term-chrome"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">sudo useradd</span></div>
+        <p class="modal-sub">new account — first address is auto-provisioned:</p>
         <form id="formAdminAddUser">
           <div class="admin-form-group">
-            <label class="admin-input-label">Toʻliq Ism</label>
-            <input type="text" id="adminNewFullName" class="admin-text-input" placeholder="masalan: Ali Valiyev" required>
+            <label class="admin-input-label"><span class="t-flag">--name</span> full name</label>
+            <input type="text" id="adminNewFullName" class="admin-text-input" placeholder="e.g. Ali Valiyev" required>
           </div>
           <div class="admin-form-group">
-            <label class="admin-input-label">Username</label>
-            <input type="text" id="adminNewUsername" class="admin-text-input" placeholder="masalan: alidev" required autocomplete="off">
+            <label class="admin-input-label"><span class="t-flag">--user</span> username</label>
+            <input type="text" id="adminNewUsername" class="admin-text-input" placeholder="e.g. alidev" required autocomplete="off" spellcheck="false">
           </div>
           <div class="admin-form-group">
-            <label class="admin-input-label">Parol</label>
-            <input type="password" id="adminNewPassword" class="admin-text-input" placeholder="Kamida 6 ta belgi" required>
+            <label class="admin-input-label"><span class="t-flag">--pass</span> password</label>
+            <input type="password" id="adminNewPassword" class="admin-text-input" placeholder="min 6 chars" required>
           </div>
           <div class="modal-btns">
-            <button type="button" id="btnAdminAddUserCancel" class="btn-modal-cancel">Bekor qilish</button>
-            <button type="submit" id="btnAdminAddUserConfirm" class="btn-modal-submit">Userni Saqlash</button>
+            <button type="button" id="btnAdminAddUserCancel" class="btn-modal-cancel">cancel</button>
+            <button type="submit" id="btnAdminAddUserConfirm" class="btn-modal-submit">Create user</button>
           </div>
         </form>
       </div>
     </div>
 
-    <!-- ADMIN: USER DETAILS / INSPECTOR MODAL -->
     <div id="adminUserDetailModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="adminUserDetailBackdrop"></div>
       <div class="modal-card modal-large admin-inspector-card">
@@ -887,74 +586,59 @@
           <div class="admin-detail-head-info">
             <div class="admin-user-avatar large" id="adminDetailAvatar">U</div>
             <div>
-              <h2 id="adminDetailFullName" style="font-size:18px; font-weight:700; color:#fff;">User Name</h2>
+              <h2 id="adminDetailFullName" class="admin-detail-name">user</h2>
               <div class="admin-detail-meta-row">
-                <span id="adminDetailUsername" class="admin-handle-badge">@username</span>
-                <span id="adminDetailJoined" class="admin-date-muted">A'zo bo'lgan: ...</span>
+                <span id="adminDetailUsername" class="admin-handle-badge">@user</span>
+                <span id="adminDetailJoined" class="admin-date-muted">joined: …</span>
               </div>
             </div>
           </div>
           <button id="btnCloseAdminUserDetail" class="btn-modal-close">&times;</button>
         </div>
 
-        <!-- Inspector Tabs (Emaillar / Kelgan Xatlar) -->
         <div class="admin-inspector-tabs">
           <button id="btnTabInspectEmails" class="admin-inspect-tab active" type="button">
-            <span>Ochilgan Emaillar (<span id="adminInspectEmailsCount">0</span>)</span>
+            <span>addresses (<span id="adminInspectEmailsCount">0</span>)</span>
           </button>
           <button id="btnTabInspectMessages" class="admin-inspect-tab" type="button">
-            <span>Kelgan Xatlar (<span id="adminInspectMessagesCount">0</span>)</span>
+            <span>messages (<span id="adminInspectMessagesCount">0</span>)</span>
           </button>
         </div>
 
-        <!-- Tab 1 Content: Emails list -->
         <div id="adminInspectEmailsPanel" class="admin-inspect-panel">
-          <div id="adminInspectEmailsList" class="admin-inspect-items-scroll">
-            <!-- Dynamically populated -->
-          </div>
+          <div id="adminInspectEmailsList" class="admin-inspect-items-scroll"></div>
         </div>
-
-        <!-- Tab 2 Content: Messages list -->
         <div id="adminInspectMessagesPanel" class="admin-inspect-panel hidden">
-          <div id="adminInspectMessagesList" class="admin-inspect-items-scroll">
-            <!-- Dynamically populated -->
-          </div>
+          <div id="adminInspectMessagesList" class="admin-inspect-items-scroll"></div>
         </div>
       </div>
     </div>
 
-    <!-- ADMIN: DELETE USER CONFIRMATION MODAL -->
     <div id="adminDeleteUserModal" class="modal-layer hidden">
       <div class="modal-backdrop-click" id="adminDeleteUserBackdrop"></div>
       <div class="modal-card">
         <div class="modal-alert-header">
-          <div class="modal-alert-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-              <line x1="10" y1="11" x2="10" y2="17"/>
-              <line x1="14" y1="11" x2="14" y2="17"/>
-            </svg>
-          </div>
+          <div class="modal-alert-icon">!</div>
           <div>
-            <h3>Foydalanuvchini oʻchirish</h3>
-            <p class="modal-sub">Ushbu foydalanuvchini bazadan butunlay oʻchirmoqchimisiz?</p>
+            <h3>Delete user</h3>
+            <p class="modal-sub">Delete this user with full cascade?</p>
           </div>
         </div>
-        <div class="delete-target-preview" id="adminDeleteTargetInfo">User (@username)</div>
-        <p class="delete-warning-text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>DIQQAT: Foydalanuvchining barcha ochgan pochtalari va unga kelgan barcha xatlari bazadan toʻliq va qaytarib boʻlmas darajada oʻchiriladi (CASCADE).</p>
+        <div class="delete-target-preview" id="adminDeleteTargetInfo">user (@user)</div>
+        <p class="delete-warning-text">All their addresses and every received message are permanently removed (CASCADE).</p>
         <div class="modal-btns">
-          <button type="button" id="btnAdminCancelDelete" class="btn-modal-cancel">Bekor qilish</button>
-          <button type="button" id="btnAdminConfirmDelete" class="btn-modal-danger">Ha, butunlay oʻchirilsin</button>
+          <button type="button" id="btnAdminCancelDelete" class="btn-modal-cancel">cancel</button>
+          <button type="button" id="btnAdminConfirmDelete" class="btn-modal-danger">Delete permanently</button>
         </div>
       </div>
     </div>
 
     <!-- TOAST -->
     <div id="toast" class="toast-popup hidden">
-      <span id="toastMsg">copied</span>
+      <span class="toast-prompt">›</span><span id="toastMsg">copied</span>
     </div>
   </div>
 
-  <script src="/app.js?v=3.5" defer></script>
+  <script src="/app.js?v=4.0" defer></script>
 </body>
 </html>

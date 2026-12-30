@@ -245,7 +245,7 @@ if (btnConfirmDelete) {
   btnConfirmDelete.addEventListener('click', async () => {
     if (!emailToDelete || !currentUser) return;
     const targetAddress = emailToDelete;
-    setButtonLoading(btnConfirmDelete, true, 'Oʻchirilmoqda...');
+    setButtonLoading(btnConfirmDelete, true, 'Delete permanently');
 
     try {
       const res = await fetch('/api/delete-email', {
@@ -267,14 +267,14 @@ if (btnConfirmDelete) {
         renderEmails();
         renderInboxTabs();
         loadMessages({ force: true });
-        showToast(`Email bazadan butunlay oʻchirildi`);
+        showToast(`address permanently deleted`);
       } else {
-        showToast(data.error || 'Emailni oʻchirishda xatolik');
+        showToast(data.error || 'failed to delete address');
       }
     } catch (err) {
-      showToast('Tarmoq xatosi');
+      showToast('network error');
     } finally {
-      setButtonLoading(btnConfirmDelete, false, 'Ha, butunlay oʻchirilsin');
+      setButtonLoading(btnConfirmDelete, false, 'Delete permanently');
     }
   });
 }
@@ -319,7 +319,7 @@ function logout() {
   currentEmails = [];
   currentMessages = [];
   if (syncInterval) clearInterval(syncInterval);
-  showToast('Tizimdan chiqildi');
+  showToast('logged out');
   showAuth();
 }
 
@@ -337,6 +337,8 @@ function showAuth() {
   const adminNavSwitcher = document.getElementById('adminNavSwitcher');
   if (adminNavSwitcher) adminNavSwitcher.classList.add('hidden');
   if (topNav) topNav.classList.add('hidden');
+  const sb = document.getElementById('statusBar');
+  if (sb) sb.classList.add('hidden');
 }
 
 function showWorkspace() {
@@ -348,6 +350,9 @@ function showWorkspace() {
   if (adminWs) adminWs.classList.add('hidden');
   userProfileBadge.classList.remove('hidden');
   if (topNav) topNav.classList.remove('hidden');
+  const sb = document.getElementById('statusBar');
+  if (sb) sb.classList.remove('hidden');
+  updateStatusBar();
 
   // Admin nav switcher — faqat admin userga ko'rsatish
   const adminNavSwitcher = document.getElementById('adminNavSwitcher');
@@ -365,7 +370,7 @@ function showWorkspace() {
   if (btnTabWorkspace) btnTabWorkspace.classList.add('active');
   if (btnTabAdminUsers) btnTabAdminUsers.classList.remove('active');
 
-  badgeFullName.textContent = currentUser.full_name || 'Foydalanuvchi';
+  badgeFullName.textContent = currentUser.full_name || 'user';
   badgeUsername.textContent = '@' + (currentUser.username || 'user');
 
   if (window.innerWidth <= 900) {
@@ -384,6 +389,9 @@ function showAdminPanel() {
   if (adminWs) adminWs.classList.remove('hidden');
   userProfileBadge.classList.remove('hidden');
   if (topNav) topNav.classList.remove('hidden');
+  const sb = document.getElementById('statusBar');
+  if (sb) sb.classList.remove('hidden');
+  updateStatusBar();
 
   const adminNavSwitcher = document.getElementById('adminNavSwitcher');
   if (adminNavSwitcher) adminNavSwitcher.classList.remove('hidden');
@@ -433,7 +441,7 @@ function setButtonLoading(button, isLoading, originalText) {
   if (isLoading) {
     button.disabled = true;
     button.classList.add('loading');
-    button.innerHTML = `<span class="btn-spinner-icon"></span><span>Kutilmoqda...</span>`;
+    button.innerHTML = `<span class="btn-spinner-icon"></span><span>working…</span>`;
   } else {
     button.disabled = false;
     button.classList.remove('loading');
@@ -448,7 +456,7 @@ formLogin.addEventListener('submit', async (e) => {
   const password = loginPassword.value.trim();
   if (!username || !password) return;
 
-  setButtonLoading(btnLoginSubmit, true, 'Tizimga kirish');
+  setButtonLoading(btnLoginSubmit, true, 'Sign in');
 
   try {
     const res = await fetch('/api/login', {
@@ -460,16 +468,16 @@ formLogin.addEventListener('submit', async (e) => {
 
     if (data.success && data.user && data.token) {
       saveSession(data.user, data.token);
-      showToast(`Xush kelibsiz!`);
+      showToast(`session started`);
       formLogin.reset();
       showWorkspace();
     } else {
-      showToast(data.error || 'Foydalanuvchi nomi yoki parol notoʻgʻri');
+      showToast(data.error || 'invalid username or password');
     }
   } catch (err) {
-    showToast('Tarmoq xatosi');
+    showToast('network error');
   } finally {
-    setButtonLoading(btnLoginSubmit, false, 'Tizimga kirish');
+    setButtonLoading(btnLoginSubmit, false, 'Sign in');
   }
 });
 
@@ -494,7 +502,7 @@ async function loadEmails(opts = {}) {
     if (res.status === 401) {
       document.documentElement.classList.remove('tm-has-session');
       logout();
-      showToast('Sessiya muddati tugagan — qayta kiring.');
+      showToast('session expired — sign in again');
       return;
     }
     if (data.success) {
@@ -524,7 +532,7 @@ function resetAddEmailModal() {
   if (emailPrefixStatusText) emailPrefixStatusText.textContent = '';
   if (btnAddEmailConfirm) {
     btnAddEmailConfirm.classList.remove('loading');
-    btnAddEmailConfirm.innerHTML = 'Yaratish';
+    btnAddEmailConfirm.innerHTML = 'Create';
     btnAddEmailConfirm.disabled = true;
   }
 }
@@ -565,7 +573,7 @@ function applyPrefixValidationResult(clean, data) {
       emailPrefixStatus.classList.remove('hidden');
     }
     if (emailPrefixStatusText) {
-      emailPrefixStatusText.textContent = 'Bu email allaqachon band';
+      emailPrefixStatusText.textContent = 'address already taken';
     }
   } else if (data.available) {
     // HAMMA NARSA TO'G'RI BO'LGANDAGINA OQ (ACTIVE) BO'LADI!
@@ -666,7 +674,7 @@ formAddCustomEmail.addEventListener('submit', async (e) => {
   const prefix = (customEmailPrefix.value || '').trim().toLowerCase().replace(/[^a-z0-9_.-]/g, '');
   if (!prefix) return;
 
-  setButtonLoading(btnAddEmailConfirm, true, 'Yaratish');
+  setButtonLoading(btnAddEmailConfirm, true, 'Create');
 
   try {
     const res = await fetch('/api/add-emails', {
@@ -686,11 +694,11 @@ formAddCustomEmail.addEventListener('submit', async (e) => {
       renderInboxTabs();
       addEmailModal.classList.add('hidden');
       resetAddEmailModal();
-      showToast(`+1 email qo'shildi: ${data.email.address}`);
+      showToast(`created: ${data.email.address}`);
       // Yangi yaratilgan emailga o'tish (2 sekunlik silliq skeleton bilan)
       selectEmailTab(data.email.address);
     } else {
-      const errMsg = data.error || 'Email qoʻshishda xatolik';
+      const errMsg = data.error || 'failed to create address';
       if (prefixInputWrap) {
         prefixInputWrap.classList.add('has-error');
         prefixInputWrap.classList.remove('has-success');
@@ -705,11 +713,11 @@ formAddCustomEmail.addEventListener('submit', async (e) => {
       if (btnAddEmailConfirm) btnAddEmailConfirm.disabled = true;
     }
   } catch (err) {
-    showToast('Tarmoq xatosi');
+    showToast('network error');
   } finally {
     if (btnAddEmailConfirm) {
       btnAddEmailConfirm.classList.remove('loading');
-      btnAddEmailConfirm.innerHTML = 'Yaratish';
+      btnAddEmailConfirm.innerHTML = 'Create';
       btnAddEmailConfirm.disabled = true;
     }
   }
@@ -734,7 +742,7 @@ function hideEmail(address, event) {
   }
   renderEmails();
   renderInboxTabs();
-  showToast('Yashirildi: ' + address);
+  showToast('hidden: ' + address);
 }
 
 // RENDER LEFT EMAILS LIST (ESKIZDAGIDEK)
@@ -775,20 +783,20 @@ function openBulkDelete(scope) {
   const targets = scope === 'banned' ? currentEmails.filter(isEmailBanned) : currentEmails.slice();
   closeScopeMenus();
   if (targets.length === 0) {
-    showToast(scope === 'banned' ? 'Banned emaillar yoʻq' : 'Oʻchiradigan email yoʻq');
+    showToast(scope === 'banned' ? 'no banned addresses' : 'nothing to delete');
     return;
   }
   bulkScope = scope;
   const list = document.getElementById('bulkDeleteList');
   const shown = targets.slice(0, 8).map(e => escapeHtml(e.address)).join('<br>');
-  const more = targets.length > 8 ? `<br>…va yana ${targets.length - 8} ta` : '';
+  const more = targets.length > 8 ? `<br>…and ${targets.length - 8} more` : '';
   if (list) list.innerHTML = shown + more;
   document.getElementById('bulkDeleteTitle').textContent =
-    scope === 'banned' ? 'Barcha banned akkauntlarni oʻchirish' : 'Barcha emaillarni oʻchirish';
+    scope === 'banned' ? 'Delete all banned' : 'Delete all addresses';
   document.getElementById('bulkDeleteSub').textContent =
     scope === 'banned'
-      ? `${targets.length} ta banned email bazadan butunlay oʻchiriladi:`
-      : `Hammasi boʻlib ${targets.length} ta email bazadan butunlay oʻchiriladi:`;
+      ? `${targets.length} banned address(es) will be permanently deleted:`
+      : `all ${targets.length} address(es) will be permanently deleted:`;
   const typeWrap = document.getElementById('bulkTypeWrap');
   const typeInput = document.getElementById('bulkTypeInput');
   const confirmBtn = document.getElementById('btnBulkConfirm');
@@ -827,12 +835,12 @@ async function confirmBulkDelete() {
       renderEmails();
       renderInboxTabs();
       loadMessages({ force: true });
-      showToast(`${data.deleted || 0} ta email oʻchirildi`);
+      showToast(`${data.deleted || 0} address(es) deleted`);
     } else {
-      showToast(data.error || 'Oʻchirishda xatolik');
+      showToast(data.error || 'delete failed');
     }
   } catch (err) {
-    showToast('Tarmoq xatosi');
+    showToast('network error');
   } finally {
     setButtonLoading(confirmBtn, false, 'Ha, oʻchirilsin');
   }
@@ -869,7 +877,7 @@ async function confirmBulkDelete() {
   if (backdrop) backdrop.addEventListener('click', closeBulkDelete);
   if (confirmBtn) confirmBtn.addEventListener('click', confirmBulkDelete);
   if (typeInput) typeInput.addEventListener('input', () => {
-    if (bulkScope === 'all' && confirmBtn) confirmBtn.disabled = typeInput.value.trim().toLowerCase() !== 'hammasi';
+    if (bulkScope === 'all' && confirmBtn) confirmBtn.disabled = typeInput.value.trim().toLowerCase() !== 'delete';
   });
 })();
 
@@ -930,8 +938,8 @@ function renderEmails() {
   if (filtered.length === 0) {
     emailsListContainer.innerHTML = `
       <div class="empty-box">
-        <p>${query ? 'Bunday email topilmadi' : (emailScope === 'banned' ? 'Banned emaillar yoʻq' : 'Hozircha emaillar yoʻq')}</p>
-        <span style="font-size:12px; color:#64748b;">ADD +1 tugmasini bosing</span>
+        <p>${query ? 'no address matches' : (emailScope === 'banned' ? 'no banned addresses' : 'no addresses yet')}</p>
+        <span style="font-size:11px; color:var(--text-dim);">hit + new or press n</span>
       </div>
     `;
     return;
@@ -953,12 +961,14 @@ function renderEmails() {
           ${banBadgesHtml(item)}
         </div>
         <div class="email-card-actions">
-          <button class="btn-card-copy" onclick="copyToClipboard('${escapeAttr(item.address)}', event)" title="Nusxalash">copy</button>
-          <button class="btn-card-del" onclick="openDeleteModal('${escapeAttr(item.address)}', event)" title="Oʻchirib tashlash">&times;</button>
+          <button class="btn-card-copy" onclick="copyToClipboard('${escapeAttr(item.address)}', event)" title="copy">copy</button>
+          <button class="btn-card-del" onclick="openDeleteModal('${escapeAttr(item.address)}', event)" title="delete">&times;</button>
         </div>
       </div>
     `;
   }).join('');
+
+  updateStatusBar();
 }
 
 emailSearchInput.addEventListener('input', renderEmails);
@@ -971,7 +981,7 @@ function renderInboxTabs() {
   const hidden = getHiddenEmails();
   const visible = currentEmails.filter(e => !hidden.includes(e.address));
 
-  let html = `<button class="filter-tab ${activeFilter === 'all' ? 'active' : ''}" onclick="selectEmailTab('all')">Barchasi</button>`;
+  let html = `<button class="filter-tab ${activeFilter === 'all' ? 'active' : ''}" onclick="selectEmailTab('all')">all</button>`;
 
   visible.forEach(item => {
     const isActive = activeFilter === item.address;
@@ -1080,7 +1090,7 @@ async function loadMessages(opts = {}) {
     if (res.status === 401) {
       document.documentElement.classList.remove('tm-has-session');
       logout();
-      showToast('Sessiya muddati tugagan — qayta kiring.');
+      showToast('session expired — sign in again');
       return;
     }
     if (data.success) {
@@ -1096,8 +1106,8 @@ async function loadMessages(opts = {}) {
           currentMessages = newOnes.concat(currentMessages);
           renderMessages();
           const n = newOnes.length;
-          const subj = cleanSubject(newOnes[0].subject || 'Mavzusiz').slice(0, 48);
-          showToast(n === 1 ? `Yangi xat: ${subj}` : `${n} ta yangi xat`);
+          const subj = cleanSubject(newOnes[0].subject || '(no subject)').slice(0, 48);
+          showToast(n === 1 ? `new mail: ${subj}` : `${n} new messages`);
         }
       } else {
         currentMessages = incoming;
@@ -1131,7 +1141,7 @@ async function loadMoreMessages() {
     loaderEl.className = 'inbox-load-more';
     loaderEl.innerHTML = `
       <div class="inbox-load-more-spinner"></div>
-      <span>Yuklanmoqda...</span>
+      <span>loading…</span>
     `;
     messagesListContainer.appendChild(loaderEl);
   }
@@ -1195,7 +1205,7 @@ window.addEventListener('scroll', () => {
 
 btnRefreshInbox.addEventListener('click', () => {
   loadMessages({ force: true });
-  showToast('Inbox yangilandi');
+  showToast('inbox synced');
 });
 
 // ==========================================
@@ -1225,7 +1235,7 @@ function decodeQuotedPrintableClient(str) {
 }
 
 function cleanSnippetText(text) {
-  if (!text) return 'Xat matni yoʻq';
+  if (!text) return '(empty)';
   let clean = decodeQuotedPrintableClient(text);
   clean = clean.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
                .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
@@ -1267,7 +1277,7 @@ function formatSenderInfo(rawName, rawAddress) {
     if (email && email.includes('@')) {
       name = email.split('@')[0];
     } else {
-      name = 'Xabarchi';
+      name = 'unknown';
     }
   }
 
@@ -1276,7 +1286,7 @@ function formatSenderInfo(rawName, rawAddress) {
 
 // Clean trailing anti-threading timestamp from subject (e.g. "Subject | 2026-10-15 06:53:35" -> "Subject")
 function cleanSubject(subject) {
-  if (!subject) return 'Mavzusiz';
+  if (!subject) return '(no subject)';
   return subject.replace(/\s*[|\-–]\s*\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?.*$/i, '').trim() || subject;
 }
 
@@ -1294,8 +1304,8 @@ function renderMessages() {
   if (currentMessages.length === 0) {
     messagesListContainer.innerHTML = `
       <div class="empty-box">
-        <p>Hech qanday xat kelmagan</p>
-        <span style="font-size:12px; color:#94a3b8;">Claude yoki boshqa saytdan yuborilgan kodlar shu yerda paydo bo'ladi</span>
+        <p>no mail yet</p>
+        <span style="font-size:11px; color:var(--text-dim);">otp codes &amp; confirmations land here</span>
       </div>
     `;
     return;
@@ -1305,7 +1315,7 @@ function renderMessages() {
     const timeFormatted = formatTime(msg.created_at);
     const snippet = cleanSnippetText(msg.body);
     const senderInfo = formatSenderInfo(msg.from_name, msg.from_address);
-    const sender = senderInfo.displayName || 'Xabarchi';
+    const sender = senderInfo.displayName || 'unknown';
     const subjectClean = cleanSubject(msg.subject);
 
     return `
@@ -1319,6 +1329,8 @@ function renderMessages() {
       </div>
     `;
   }).join('');
+
+  updateStatusBar();
 }
 
 function tmHtmlToText(html) {
@@ -1512,15 +1524,15 @@ window.openMessageModal = function(msgIdOrObj) {
   if (!msg) return;
 
   const senderInfo = formatSenderInfo(msg.from_name, msg.from_address);
-  const cleanSender = senderInfo.displayName || senderInfo.email || 'Xabarchi';
+  const cleanSender = senderInfo.displayName || senderInfo.email || 'unknown';
 
   msgDetailSubject.textContent = cleanSubject(msg.subject);
-  msgDetailFrom.textContent = `Kimdan: ${cleanSender}`;
+  msgDetailFrom.textContent = `from: ${cleanSender}`;
   if (senderInfo.email) {
     msgDetailFrom.title = senderInfo.email;
   }
-  msgDetailTo.textContent = `Kimga: ${msg.email_address}`;
-  msgDetailDate.textContent = `Sana: ${formatDateFull(msg.created_at)}`;
+  msgDetailTo.textContent = `to: ${msg.email_address}`;
+  msgDetailDate.textContent = `date: ${formatDateFull(msg.created_at)}`;
 
   // SMART ACTIONS (OTP / VERIFICATION LINK QUICK COPY)
   const smartActions = document.getElementById('msgSmartActions');
@@ -1532,10 +1544,10 @@ window.openMessageModal = function(msgIdOrObj) {
         cardsHtml += `
           <div class="smart-card">
             <div class="smart-info">
-              <span class="smart-badge">KOD</span>
+              <span class="smart-badge">CODE</span>
               <span class="smart-value-code">${escapeHtml(code)}</span>
             </div>
-            <button class="smart-btn" type="button" data-copy="${escapeHtml(code)}" data-label="Copy Code">Copy Code</button>
+            <button class="smart-btn" type="button" data-copy="${escapeHtml(code)}" data-label="copy">copy</button>
           </div>
         `;
       }
@@ -1544,10 +1556,10 @@ window.openMessageModal = function(msgIdOrObj) {
         cardsHtml += `
           <div class="smart-card">
             <div class="smart-info">
-              <span class="smart-badge">HAVOLA</span>
-              <span class="smart-desc">Tasdiqlash havolasini nusxalab, Claude ochilgan Rail profilingizga paste qiling</span>
+              <span class="smart-badge">LINK</span>
+              <span class="smart-desc">verification link detected — copy &amp; paste where needed</span>
             </div>
-            <button class="smart-btn smart-btn-accent" type="button" data-copy="${escapeHtml(safeLink)}" data-label="Havolani nusxalash">Havolani nusxalash</button>
+            <button class="smart-btn smart-btn-accent" type="button" data-copy="${escapeHtml(safeLink)}" data-label="copy link">copy link</button>
           </div>
         `;
       }
@@ -1555,7 +1567,7 @@ window.openMessageModal = function(msgIdOrObj) {
       smartActions.querySelectorAll('[data-copy]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const ok = await tmCopyText(btn.dataset.copy);
-          btn.textContent = ok ? 'Nusxalandi' : 'Nusxalab bo\u2018lmadi';
+          btn.textContent = ok ? 'copied' : 'copy failed';
           setTimeout(() => { btn.textContent = btn.dataset.label; }, 1800);
         });
       });
@@ -1634,7 +1646,7 @@ function startSync() {
 window.copyToClipboard = function(text, event) {
   if (event) event.stopPropagation();
   navigator.clipboard.writeText(text).then(() => {
-    showToast(`Nusxalandi: ${text}`);
+    showToast(`copied: ${text}`);
   });
 };
 
@@ -1642,6 +1654,18 @@ function showToast(text) {
   toastMsg.textContent = text;
   toast.classList.remove('hidden');
   setTimeout(() => toast.classList.add('hidden'), 2200);
+}
+
+// tmux-style status bar: domain + live counts
+function updateStatusBar() {
+  const sb = document.getElementById('statusBar');
+  if (!sb || sb.classList.contains('hidden')) return;
+  const d = document.getElementById('sbDomain');
+  const c = document.getElementById('sbCounts');
+  const hidden = getHiddenEmails();
+  const n = currentEmails.filter(e => !hidden.includes(e.address)).length;
+  if (d) d.textContent = activeDomain ? '@' + activeDomain : 'mx';
+  if (c) c.textContent = `${n} addr · ${currentMessages.length} msgs`;
 }
 
 function escapeHtml(str) {
@@ -1673,14 +1697,14 @@ function formatTime(iso) {
 async function loadAdminUsers() {
   const list = document.getElementById('adminUsersList');
   if (!list || !currentUser) return;
-  list.innerHTML = `<div style="padding:40px; text-align:center; color:#555; font-size:13px; grid-column:1/-1;">Yuklanmoqda...</div>`;
+  list.innerHTML = `<div class="admin-empty-state" style="grid-column:1/-1;">loading…</div>`;
 
   try {
     const res = await fetch('/api/admin-users', {
       headers: { 'Authorization': `Bearer ${currentUser.token}` }
     });
     const data = await res.json();
-    if (!data.success) { showToast(data.error || 'Xatolik'); return; }
+    if (!data.success) { showToast(data.error || 'request failed'); return; }
 
     adminUsers = data.users || [];
     const stats = data.stats || {};
@@ -1693,7 +1717,7 @@ async function loadAdminUsers() {
 
     renderAdminUsers(adminUsers);
   } catch (err) {
-    showToast('Server bilan aloqa uzildi');
+    showToast('server unreachable');
   }
 }
 
@@ -1702,7 +1726,7 @@ function renderAdminUsers(users) {
   if (!list) return;
 
   if (!users || users.length === 0) {
-    list.innerHTML = `<div class="admin-empty-state" style="grid-column:1/-1;">Hozircha hech qanday foydalanuvchi yoʻq.</div>`;
+    list.innerHTML = `<div class="admin-empty-state" style="grid-column:1/-1;">no users yet.</div>`;
     return;
   }
 
@@ -1710,7 +1734,7 @@ function renderAdminUsers(users) {
     const initial = (u.full_name || u.username || 'U')[0].toUpperCase();
     const isAdmin = u.is_admin || u.username?.toLowerCase() === 'admin';
     const isSelf = u.id === currentUser.id;
-    const joinedDate = u.created_at ? new Date(u.created_at).toLocaleDateString('uz-UZ') : '–';
+    const joinedDate = u.created_at ? new Date(u.created_at).toLocaleDateString('en-CA') : '–';
     return `
       <div class="admin-user-card" data-user-id="${u.id}">
         <div class="admin-user-card-head">
@@ -1727,11 +1751,11 @@ function renderAdminUsers(users) {
         <div class="admin-user-meta-chips">
           <div class="admin-meta-chip">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>Emaillar: <strong>${u.email_count || 0}</strong></span>
+            <span>addr: <strong>${u.email_count || 0}</strong></span>
           </div>
           <div class="admin-meta-chip">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
-            <span>Xatlar: <strong>${u.message_count || 0}</strong></span>
+            <span>msgs: <strong>${u.message_count || 0}</strong></span>
           </div>
           <div class="admin-meta-chip">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1742,11 +1766,11 @@ function renderAdminUsers(users) {
         <div class="admin-user-actions-row">
           <button class="admin-btn-action" onclick="openAdminUserDetail('${u.id}')">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            Ko'rish
+            inspect
           </button>
-          <button class="admin-btn-delete" ${isSelf ? 'disabled title="O\'z akkauntingizni o\'chira olmaysiz"' : `onclick="openAdminDeleteUser('${u.id}', '${escapeHtml(u.full_name || u.username)}', '${escapeHtml(u.username)}')"`}>
+          <button class="admin-btn-delete" ${isSelf ? 'disabled title="cannot delete your own account"' : `onclick="openAdminDeleteUser('${u.id}', '${escapeHtml(u.full_name || u.username)}', '${escapeHtml(u.username)}')"`}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            O'chirish
+            delete
           </button>
         </div>
       </div>
@@ -1801,7 +1825,7 @@ if (formAdminAddUser) {
     if (!fullName || !username || !password) return;
 
     const btn = document.getElementById('btnAdminAddUserConfirm');
-    setButtonLoading(btn, true, 'Userni Saqlash');
+    setButtonLoading(btn, true, 'Create user');
     try {
       const res = await fetch('/api/admin-create-user', {
         method: 'POST',
@@ -1810,16 +1834,16 @@ if (formAdminAddUser) {
       });
       const data = await res.json();
       if (data.success) {
-        showToast(`"${fullName}" (@${username}) muvaffaqiyatli qoʻshildi`);
+        showToast(`created ${fullName} (@${username})`);
         adminAddUserModal.classList.add('hidden');
         loadAdminUsers();
       } else {
-        showToast(data.error || 'Yaratishda xatolik');
+        showToast(data.error || 'create failed');
       }
     } catch (err) {
-      showToast('Server bilan aloqa uzildi');
+      showToast('server unreachable');
     } finally {
-      setButtonLoading(btn, false, 'Userni Saqlash');
+      setButtonLoading(btn, false, 'Create user');
     }
   });
 }
@@ -1849,7 +1873,7 @@ if (btnAdminConfirmDelete) {
   btnAdminConfirmDelete.addEventListener('click', async () => {
     if (!adminUserToDelete || !currentUser) return;
     const targetId = adminUserToDelete;
-    setButtonLoading(btnAdminConfirmDelete, true, "Ha, butunlay o'chirilsin");
+    setButtonLoading(btnAdminConfirmDelete, true, "Delete permanently");
     try {
       const res = await fetch('/api/admin-delete-user', {
         method: 'POST',
@@ -1858,16 +1882,16 @@ if (btnAdminConfirmDelete) {
       });
       const data = await res.json();
       if (data.success) {
-        showToast('Foydalanuvchi muvaffaqiyatli oʻchirildi');
+        showToast('user deleted');
         closeAdminDeleteModal();
         loadAdminUsers();
       } else {
-        showToast(data.error || "O'chirishda xatolik");
+        showToast(data.error || "delete failed");
       }
     } catch (err) {
-      showToast('Server bilan aloqa uzildi');
+      showToast('server unreachable');
     } finally {
-      setButtonLoading(btnAdminConfirmDelete, false, "Ha, butunlay o'chirilsin");
+      setButtonLoading(btnAdminConfirmDelete, false, "Delete permanently");
     }
   });
 }
@@ -1920,14 +1944,14 @@ window.openAdminUserDetail = async function(userId) {
   // Show modal with loading state
   if (adminUserDetailModal) adminUserDetailModal.classList.remove('hidden');
   const emailsList = document.getElementById('adminInspectEmailsList');
-  if (emailsList) emailsList.innerHTML = `<div class="admin-empty-state">Yuklanmoqda...</div>`;
+  if (emailsList) emailsList.innerHTML = `<div class="admin-empty-state">loading…</div>`;
 
   try {
     const res = await fetch(`/api/admin-user-details?user_id=${userId}`, {
       headers: { 'Authorization': `Bearer ${currentUser.token}` }
     });
     const data = await res.json();
-    if (!data.success) { showToast(data.error || 'Xatolik'); closeAdminUserDetail(); return; }
+    if (!data.success) { showToast(data.error || 'request failed'); closeAdminUserDetail(); return; }
 
     adminInspectData = { user: data.user, emails: data.emails || [], messages: data.messages || [] };
     const u = data.user;
@@ -1941,7 +1965,7 @@ window.openAdminUserDetail = async function(userId) {
     const usernameEl = document.getElementById('adminDetailUsername');
     if (usernameEl) usernameEl.textContent = '@' + (u.username || '–');
     const joinedEl = document.getElementById('adminDetailJoined');
-    if (joinedEl) joinedEl.textContent = `Aʼzo boʻlgan: ${u.created_at ? new Date(u.created_at).toLocaleDateString('uz-UZ') : '–'}`;
+    if (joinedEl) joinedEl.textContent = `joined: ${u.created_at ? new Date(u.created_at).toLocaleDateString('en-CA') : '–'}`;
 
     // Update counts
     const emailsCount = document.getElementById('adminInspectEmailsCount');
@@ -1953,7 +1977,7 @@ window.openAdminUserDetail = async function(userId) {
     renderAdminInspectEmails();
 
   } catch (err) {
-    showToast('Server bilan aloqa uzildi');
+    showToast('server unreachable');
     closeAdminUserDetail();
   }
 };
@@ -1963,14 +1987,14 @@ function renderAdminInspectEmails() {
   if (!list) return;
   const emails = adminInspectData.emails;
   if (!emails || emails.length === 0) {
-    list.innerHTML = `<div class="admin-empty-state">Bu foydalanuvchida hech qanday email manzili yoʻq.</div>`;
+    list.innerHTML = `<div class="admin-empty-state">no addresses for this user.</div>`;
     return;
   }
   list.innerHTML = emails.map(email => {
-    const date = email.created_at ? new Date(email.created_at).toLocaleDateString('uz-UZ') : '–';
+    const date = email.created_at ? new Date(email.created_at).toLocaleDateString('en-CA') : '–';
     return `
       <div class="admin-inspect-item-card">
-        <span style="font-family:var(--font-mono); font-size:13px; color:#38bdf8; font-weight:600;">${escapeHtml(email.address)}</span>
+        <span style="font-family:var(--font-mono); font-size:13px; color:var(--cyan); font-weight:600;">${escapeHtml(email.address)}</span>
         <span style="font-size:11px; color:var(--text-dim); font-family:var(--font-mono);">${date}</span>
       </div>
     `;
@@ -1982,11 +2006,11 @@ function renderAdminInspectMessages() {
   if (!list) return;
   const messages = adminInspectData.messages;
   if (!messages || messages.length === 0) {
-    list.innerHTML = `<div class="admin-empty-state">Bu foydalanuvchiga hali hech qanday xat kelganmagan.</div>`;
+    list.innerHTML = `<div class="admin-empty-state">no mail for this user yet.</div>`;
     return;
   }
   list.innerHTML = messages.map(msg => {
-    const date = msg.created_at ? new Date(msg.created_at).toLocaleString('uz-UZ') : '–';
+    const date = msg.created_at ? new Date(msg.created_at).toLocaleString('en-GB') : '–';
     const snippet = (msg.body || msg.subject || '').replace(/<[^>]+>/g, '').substring(0, 90);
     return `
       <div class="admin-inspect-msg-card" onclick='adminViewMessage(${JSON.stringify(msg.id)})'>
@@ -2021,4 +2045,24 @@ document.addEventListener('keydown', (e) => {
   if (msgDetailModal && !msgDetailModal.classList.contains('hidden')) msgDetailModal.classList.add('hidden');
   if (addEmailModal && !addEmailModal.classList.contains('hidden')) addEmailModal.classList.add('hidden');
   if (deleteConfirmModal && !deleteConfirmModal.classList.contains('hidden')) closeDeleteModal();
+});
+
+// Keyboard shortcuts — / search · n new · r sync (workspace only)
+document.addEventListener('keydown', (e) => {
+  if (!currentUser || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  if (document.querySelector('.modal-layer:not(.hidden)')) return;
+  if (mainWorkspace.classList.contains('hidden')) return;
+  if (e.key === '/') {
+    e.preventDefault();
+    if (emailSearchInput) emailSearchInput.focus();
+  } else if (e.key === 'n') {
+    e.preventDefault();
+    if (btnAddOne) btnAddOne.click();
+  } else if (e.key === 'r') {
+    e.preventDefault();
+    loadMessages({ force: true });
+    showToast('inbox synced');
+  }
 });
